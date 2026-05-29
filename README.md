@@ -1,20 +1,20 @@
 <p align="center">
-  <a href="https://github.com/Tlkh201313/HARUS-CLI">
-    <img src="https://img.shields.io/badge/⚡-Awakening_CLI-gold?style=for-the-badge" alt="Awakening CLI">
+  <a href="https://github.com/Gimsphil/Harus">
+    <img src="https://img.shields.io/badge/⚡-Harus_CLI-gold?style=for-the-badge" alt="Harus CLI">
   </a>
 </p>
 
-<p align="center"><strong>Awakening CLI</strong> — AI coding agent (OpenCode fork)</p>
+<p align="center"><strong>Harus CLI</strong> — AI coding agent</p>
 
 <p align="center">
-  <a href="https://github.com/Tlkh201313/HARUS-CLI/releases"><img alt="Release" src="https://img.shields.io/github/v/release/Tlkh201313/HARUS-CLI?style=flat-square" /></a>
-  <a href="https://github.com/Tlkh201313/HARUS-CLI/actions/workflows/test.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/Tlkh201313/HARUS-CLI/test.yml?style=flat-square&branch=dev" /></a>
+  <a href="https://github.com/Gimsphil/Harus/releases"><img alt="Release" src="https://img.shields.io/github/v/release/Gimsphil/Harus?style=flat-square" /></a>
+  <a href="https://github.com/Gimsphil/Harus/actions/workflows/test.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/Gimsphil/Harus/test.yml?style=flat-square&branch=dev" /></a>
   <a href="https://github.com/anomalyco/opencode"><img alt="Upstream" src="https://img.shields.io/badge/upstream-OpenCode-blue?style=flat-square" /></a>
 </p>
 
 
 
-> **Awakening CLI** is an independent fork of [OpenCode](https://github.com/anomalyco/opencode). It ships the **Harus** agent runtime with capability packs, design auto-routing, memory, and a terminal + web UI. This repository is maintained at [Tlkh201313/HARUS-CLI](https://github.com/Tlkh201313/HARUS-CLI).
+> **Harus CLI**는 Awakening에서 소스를 받아 재개발한 AI 코딩 에이전트입니다. [OpenCode](https://github.com/anomalyco/opencode) 포크를 기반으로 구축되었으며, 기능 팩, 디자인 자동 라우팅, 메모리, 터미널 및 웹 UI를 제공하는 **Harus** 에이전트 런타임을 포함합니다. 이 저장소는 [Gimsphil/Harus](https://github.com/Gimsphil/Harus)에서 유지 관리 및 개발됩니다.
 
 ---
 
@@ -23,8 +23,8 @@
 Requires [Bun](https://bun.sh) 1.3+.
 
 ```bash
-git clone https://github.com/Tlkh201313/HARUS-CLI.git
-cd HARUS-CLI
+git clone https://github.com/Gimsphil/Harus.git
+cd Harus
 bun install
 bun run --cwd packages/harus build
 bun link
@@ -33,7 +33,7 @@ harus
 
 ### From release binaries
 
-Download the latest from [GitHub Releases](https://github.com/Tlkh201313/HARUS-CLI/releases).
+Download the latest from [GitHub Releases](https://github.com/Gimsphil/Harus/releases).
 
 ```bash
 ./install --version 1.0.0
@@ -67,7 +67,7 @@ Use `@general` for complex multi-step searches. Capability packs (e.g. **harus-d
 
 ## Desktop app (beta)
 
-Desktop builds are published on [Releases](https://github.com/Tlkh201313/HARUS-CLI/releases) when available:
+Desktop builds are published on [Releases](https://github.com/Gimsphil/Harus/releases) when available:
 
 | Platform              | Artifact                           |
 | --------------------- | ---------------------------------- |
