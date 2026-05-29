@@ -63,18 +63,18 @@ beforeAll(async () => {
     useParams: () => params,
   }))
 
-  mock.module("@awakened-ai/sdk/v2/client", () => ({
-    createAwakenedClient: (input: { directory: string }) => {
+  mock.module("@harus-ai/sdk/v2/client", () => ({
+    createHarusClient: (input: { directory: string }) => {
       createdClients.push(input.directory)
       return clientFor(input.directory)
     },
   }))
 
-  mock.module("@awakened-ai/ui/toast", () => ({
+  mock.module("@harus-ai/ui/toast", () => ({
     showToast: () => 0,
   }))
 
-  mock.module("@awakened-ai/core/util/encode", () => ({
+  mock.module("@harus-ai/core/util/encode", () => ({
     base64Encode: (value: string) => value,
   }))
 

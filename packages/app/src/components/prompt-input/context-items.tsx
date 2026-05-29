@@ -1,8 +1,8 @@
 import { Component, For, Show } from "solid-js"
-import { FileIcon } from "@awakened-ai/ui/file-icon"
-import { IconButton } from "@awakened-ai/ui/icon-button"
-import { Tooltip } from "@awakened-ai/ui/tooltip"
-import { getDirectory, getFilename, getFilenameTruncated } from "@awakened-ai/core/util/path"
+import { FileIcon } from "@harus-ai/ui/file-icon"
+import { IconButton } from "@harus-ai/ui/icon-button"
+import { Tooltip } from "@harus-ai/ui/tooltip"
+import { getDirectory, getFilename, getFilenameTruncated } from "@harus-ai/core/util/path"
 import type { ContextItem } from "@/context/prompt"
 
 type PromptContextItem = ContextItem & { key: string }

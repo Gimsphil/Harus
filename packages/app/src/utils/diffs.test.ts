@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
-import type { SnapshotFileDiff } from "@awakened-ai/sdk/v2"
-import type { Message } from "@awakened-ai/sdk/v2/client"
+import type { SnapshotFileDiff } from "@harus-ai/sdk/v2"
+import type { Message } from "@harus-ai/sdk/v2/client"
 import { diffs, message } from "./diffs"
 
 const item = {

@@ -14,8 +14,8 @@ import type {
   SnapshotFileDiff,
   Todo,
   VcsInfo,
-} from "@awakened-ai/sdk/v2/client"
-import { NormalizedProviderListResponse } from "@awakened-ai/ui/context"
+} from "@harus-ai/sdk/v2/client"
+import { NormalizedProviderListResponse } from "@harus-ai/ui/context"
 import type { Accessor } from "solid-js"
 import type { SetStoreFunction, Store } from "solid-js/store"
 

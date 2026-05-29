@@ -1,5 +1,5 @@
-import type { Event } from "@awakened-ai/sdk/v2/client"
-import { createSimpleContext } from "@awakened-ai/ui/context"
+import type { Event } from "@harus-ai/sdk/v2/client"
+import { createSimpleContext } from "@harus-ai/ui/context"
 import { createGlobalEmitter } from "@solid-primitives/event-bus"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { batch, onCleanup, onMount } from "solid-js"

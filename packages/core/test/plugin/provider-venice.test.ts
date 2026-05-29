@@ -1,7 +1,7 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { PluginV2 } from "@awakened-ai/core/plugin"
-import { VenicePlugin } from "@awakened-ai/core/plugin/provider/venice"
+import { PluginV2 } from "@harus-ai/core/plugin"
+import { VenicePlugin } from "@harus-ai/core/plugin/provider/venice"
 import { fakeSelectorSdk, it, model } from "./provider-helper"
 
 describe("VenicePlugin", () => {

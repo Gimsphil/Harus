@@ -1,10 +1,10 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { Catalog } from "@awakened-ai/core/catalog"
-import { PluginV2 } from "@awakened-ai/core/plugin"
-import { ProviderPlugins } from "@awakened-ai/core/plugin/provider"
-import { NvidiaPlugin } from "@awakened-ai/core/plugin/provider/nvidia"
-import { ProviderV2 } from "@awakened-ai/core/provider"
+import { Catalog } from "@harus-ai/core/catalog"
+import { PluginV2 } from "@harus-ai/core/plugin"
+import { ProviderPlugins } from "@harus-ai/core/plugin/provider"
+import { NvidiaPlugin } from "@harus-ai/core/plugin/provider/nvidia"
+import { ProviderV2 } from "@harus-ai/core/provider"
 import { expectPluginRegistered, it, provider } from "./provider-helper"
 
 describe("NvidiaPlugin", () => {
@@ -37,8 +37,8 @@ describe("NvidiaPlugin", () => {
       expect((yield* catalog.provider.get(ProviderV2.ID.make("nvidia"))).options.headers).toEqual({
         Existing: "value",
         "HTTP-Referer": "https://awakened.ai/",
-        "X-Title": "awakened",
-        "X-BILLING-INVOKE-ORIGIN": "Awakened",
+        "X-Title": "harus",
+        "X-BILLING-INVOKE-ORIGIN": "Harus",
       })
       expect((yield* catalog.provider.get(ProviderV2.ID.openrouter)).options.headers).toEqual({})
     }),
@@ -63,8 +63,8 @@ describe("NvidiaPlugin", () => {
 
       expect((yield* catalog.provider.get(ProviderV2.ID.make("nvidia"))).options.headers).toEqual({
         "HTTP-Referer": "https://awakened.ai/",
-        "X-Title": "awakened",
-        "X-BILLING-INVOKE-ORIGIN": "Awakened",
+        "X-Title": "harus",
+        "X-BILLING-INVOKE-ORIGIN": "Harus",
       })
     }),
   )
@@ -92,7 +92,7 @@ describe("NvidiaPlugin", () => {
 
       expect((yield* catalog.provider.get(ProviderV2.ID.make("nvidia"))).options.headers).toEqual({
         "HTTP-Referer": "https://awakened.ai/",
-        "X-Title": "awakened",
+        "X-Title": "harus",
         "X-BILLING-INVOKE-ORIGIN": "CustomOrigin",
       })
     }),

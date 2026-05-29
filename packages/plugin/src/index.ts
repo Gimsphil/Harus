@@ -1,6 +1,6 @@
 import type {
   Event,
-  createAwakenedClient,
+  createHarusClient,
   Project,
   Model,
   Provider,
@@ -9,8 +9,8 @@ import type {
   Message,
   Part,
   Config as SDKConfig,
-} from "@awakened-ai/sdk"
-import type { Provider as ProviderV2, Model as ModelV2, Auth } from "@awakened-ai/sdk/v2"
+} from "@harus-ai/sdk"
+import type { Provider as ProviderV2, Model as ModelV2, Auth } from "@harus-ai/sdk/v2"
 
 import type { BunShell } from "./shell.js"
 import { type ToolDefinition } from "./tool.js"
@@ -54,7 +54,7 @@ export type WorkspaceAdapter = {
 }
 
 export type PluginInput = {
-  client: ReturnType<typeof createAwakenedClient>
+  client: ReturnType<typeof createHarusClient>
   project: Project
   directory: string
   worktree: string

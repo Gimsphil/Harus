@@ -11,7 +11,7 @@ import { authFromToken } from "@/utils/server"
 import pkg from "../package.json"
 import { ServerConnection } from "./context/server"
 
-const DEFAULT_SERVER_URL_KEY = "awakened.settings.dat:defaultServerUrl"
+const DEFAULT_SERVER_URL_KEY = "harus.settings.dat:defaultServerUrl"
 
 const getLocale = () => {
   if (typeof navigator !== "object") return "en" as const
@@ -102,7 +102,7 @@ if (!(root instanceof HTMLElement) && import.meta.env.DEV) {
 const getCurrentUrl = () => {
   if (location.hostname.includes("awakened.ai")) return "http://localhost:4096"
   if (import.meta.env.DEV)
-    return `http://${import.meta.env.VITE_AWAKENED_SERVER_HOST ?? "localhost"}:${import.meta.env.VITE_AWAKENED_SERVER_PORT ?? "4096"}`
+    return `http://${import.meta.env.VITE_HARUS_SERVER_HOST ?? "localhost"}:${import.meta.env.VITE_HARUS_SERVER_PORT ?? "4096"}`
   return location.origin
 }
 
@@ -147,7 +147,7 @@ if (import.meta.env.VITE_SENTRY_DSN) {
     integrations: (integrations) => {
       return integrations.filter(
         (i) =>
-          i.name !== "Breadcrumbs" && !(import.meta.env.AWAKENED_CHANNEL === "prod" && i.name === "GlobalHandlers"),
+          i.name !== "Breadcrumbs" && !(import.meta.env.HARUS_CHANNEL === "prod" && i.name === "GlobalHandlers"),
       )
     },
   })

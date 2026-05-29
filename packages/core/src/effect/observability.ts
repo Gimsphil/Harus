@@ -4,7 +4,7 @@ import { OtlpLogger, OtlpSerialization } from "effect/unstable/observability"
 import * as EffectLogger from "./logger"
 import { Flag } from "../flag/flag"
 import { InstallationChannel, InstallationVersion } from "../installation/version"
-import { ensureProcessMetadata } from "../util/awakened-process"
+import { ensureProcessMetadata } from "../util/harus-process"
 
 const base = Flag.OTEL_EXPORTER_OTLP_ENDPOINT
 export const enabled = !!base
@@ -40,14 +40,14 @@ export function resource(): { serviceName: string; serviceVersion: string; attri
   })()
 
   return {
-    serviceName: "awakened",
+    serviceName: "harus",
     serviceVersion: InstallationVersion,
     attributes: {
       ...attributes,
       "deployment.environment.name": InstallationChannel,
-      "awakened.client": Flag.AWAKENED_CLIENT,
-      "awakened.process_role": processMetadata.processRole,
-      "awakened.run_id": processMetadata.runID,
+      "harus.client": Flag.HARUS_CLIENT,
+      "harus.process_role": processMetadata.processRole,
+      "harus.run_id": processMetadata.runID,
       "service.instance.id": processID,
     },
   }

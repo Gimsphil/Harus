@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { awakenedCapabilityMetadata, listAwakenedCapabilityBadges } from "../src/capability-display"
+import { harusCapabilityMetadata, listHarusCapabilityBadges } from "../src/capability-display"
 
 describe("capability-display", () => {
   test("lists unique capability badges from synthetic text parts", () => {
@@ -7,16 +7,16 @@ describe("capability-display", () => {
       {
         type: "text",
         synthetic: true,
-        metadata: awakenedCapabilityMetadata("awakened-design", "Awakened Design"),
+        metadata: harusCapabilityMetadata("harus-design", "Harus Design"),
       },
       {
         type: "text",
         synthetic: true,
-        metadata: awakenedCapabilityMetadata("awakened-design", "Awakened Design"),
+        metadata: harusCapabilityMetadata("harus-design", "Harus Design"),
       },
       { type: "text", synthetic: false, text: "build a landing page" },
     ]
 
-    expect(listAwakenedCapabilityBadges(parts)).toEqual([{ id: "awakened-design", label: "Awakened Design" }])
+    expect(listHarusCapabilityBadges(parts)).toEqual([{ id: "harus-design", label: "Harus Design" }])
   })
 })

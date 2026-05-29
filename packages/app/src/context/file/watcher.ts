@@ -1,4 +1,4 @@
-import type { FileNode } from "@awakened-ai/sdk/v2"
+import type { FileNode } from "@harus-ai/sdk/v2"
 
 type WatcherEvent = {
   type: string

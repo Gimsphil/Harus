@@ -1,10 +1,10 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { Catalog } from "@awakened-ai/core/catalog"
-import { ModelV2 } from "@awakened-ai/core/model"
-import { PluginV2 } from "@awakened-ai/core/plugin"
-import { OpenAIPlugin } from "@awakened-ai/core/plugin/provider/openai"
-import { ProviderV2 } from "@awakened-ai/core/provider"
+import { Catalog } from "@harus-ai/core/catalog"
+import { ModelV2 } from "@harus-ai/core/model"
+import { PluginV2 } from "@harus-ai/core/plugin"
+import { OpenAIPlugin } from "@harus-ai/core/plugin/provider/openai"
+import { ProviderV2 } from "@harus-ai/core/provider"
 import { fakeSelectorSdk, it, model, provider } from "./provider-helper"
 
 describe("OpenAIPlugin", () => {

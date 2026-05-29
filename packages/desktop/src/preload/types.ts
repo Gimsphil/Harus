@@ -1,4 +1,4 @@
-import type { DesktopMenuAction } from "@awakened-ai/app/desktop-menu"
+import type { DesktopMenuAction } from "@harus-ai/app/desktop-menu"
 
 export type InitStep = { phase: "server_waiting" } | { phase: "sqlite_waiting" } | { phase: "done" }
 

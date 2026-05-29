@@ -6,8 +6,8 @@ describe("authFromToken", () => {
     expect(authFromToken(btoa("kit:secret"))).toEqual({ username: "kit", password: "secret" })
   })
 
-  test("defaults blank username to awakened", () => {
-    expect(authFromToken(btoa(":secret"))).toEqual({ username: "awakened", password: "secret" })
+  test("defaults blank username to harus", () => {
+    expect(authFromToken(btoa(":secret"))).toEqual({ username: "harus", password: "secret" })
   })
 
   test("ignores malformed tokens", () => {
@@ -18,6 +18,6 @@ describe("authFromToken", () => {
 
 describe("authTokenFromCredentials", () => {
   test("encodes credentials with the default username", () => {
-    expect(authTokenFromCredentials({ password: "secret" })).toBe(btoa("awakened:secret"))
+    expect(authTokenFromCredentials({ password: "secret" })).toBe(btoa("harus:secret"))
   })
 })

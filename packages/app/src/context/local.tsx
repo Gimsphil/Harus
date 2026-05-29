@@ -1,5 +1,5 @@
-import { createSimpleContext } from "@awakened-ai/ui/context"
-import { base64Encode } from "@awakened-ai/core/util/encode"
+import { createSimpleContext } from "@harus-ai/ui/context"
+import { base64Encode } from "@harus-ai/core/util/encode"
 import { useParams } from "@solidjs/router"
 import { batch, createEffect, createMemo } from "solid-js"
 import { createStore } from "solid-js/store"

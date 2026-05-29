@@ -1,11 +1,11 @@
 import { describe, expect } from "bun:test"
 import { DateTime, Effect, Layer, Option } from "effect"
-import { Catalog } from "@awakened-ai/core/catalog"
-import { EventV2 } from "@awakened-ai/core/event"
-import { Location } from "@awakened-ai/core/location"
-import { ModelV2 } from "@awakened-ai/core/model"
-import { PluginV2 } from "@awakened-ai/core/plugin"
-import { ProviderV2 } from "@awakened-ai/core/provider"
+import { Catalog } from "@harus-ai/core/catalog"
+import { EventV2 } from "@harus-ai/core/event"
+import { Location } from "@harus-ai/core/location"
+import { ModelV2 } from "@harus-ai/core/model"
+import { PluginV2 } from "@harus-ai/core/plugin"
+import { ProviderV2 } from "@harus-ai/core/provider"
 import { testEffect } from "./lib/effect"
 
 const locationLayer = Layer.succeed(Location.Service, Location.Service.of({ directory: "test" }))

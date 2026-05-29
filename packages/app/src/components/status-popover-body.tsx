@@ -1,10 +1,10 @@
-import { Button } from "@awakened-ai/ui/button"
-import { useDialog } from "@awakened-ai/ui/context/dialog"
-import { Icon } from "@awakened-ai/ui/icon"
-import { Switch } from "@awakened-ai/ui/switch"
-import { Tabs } from "@awakened-ai/ui/tabs"
+import { Button } from "@harus-ai/ui/button"
+import { useDialog } from "@harus-ai/ui/context/dialog"
+import { Icon } from "@harus-ai/ui/icon"
+import { Switch } from "@harus-ai/ui/switch"
+import { Tabs } from "@harus-ai/ui/tabs"
 import { useMutation, useQueryClient } from "@tanstack/solid-query"
-import { showToast } from "@awakened-ai/ui/toast"
+import { showToast } from "@harus-ai/ui/toast"
 import { useNavigate } from "@solidjs/router"
 import { type Accessor, createEffect, createMemo, For, type JSXElement, onCleanup, Show } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"
@@ -212,7 +212,7 @@ export function StatusPopoverBody(props: { shown: Accessor<boolean> }) {
     (sync.data.config.plugin ?? []).map((item) => (typeof item === "string" ? item : item[0])),
   )
   const pluginCount = createMemo(() => plugins().length)
-  const pluginEmpty = createMemo(() => pluginEmptyMessage(language.t("dialog.plugins.empty"), "awakened.json"))
+  const pluginEmpty = createMemo(() => pluginEmptyMessage(language.t("dialog.plugins.empty"), "harus.json"))
 
   return (
     <div class="flex items-center gap-1 w-[360px] rounded-xl shadow-[var(--shadow-lg-border-base)]">

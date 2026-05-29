@@ -1,12 +1,12 @@
 {
-  "name": "@awakened-ai/desktop",
+  "name": "@harus-ai/desktop",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "license": "MIT",
   "homepage": "https://awakened.ai",
   "author": {
-    "name": "Awakened",
+    "name": "Harus",
     "email": "hello@awakened.ai"
   },
   "scripts": {
@@ -37,8 +37,8 @@
   "devDependencies": {
     "@actions/artifact": "4.0.0",
     "@lydell/node-pty": "catalog:",
-    "@awakened-ai/app": "workspace:*",
-    "@awakened-ai/ui": "workspace:*",
+    "@harus-ai/app": "workspace:*",
+    "@harus-ai/ui": "workspace:*",
     "@sentry/solid": "catalog:",
     "@sentry/vite-plugin": "catalog:",
     "@solid-primitives/i18n": "2.2.1",

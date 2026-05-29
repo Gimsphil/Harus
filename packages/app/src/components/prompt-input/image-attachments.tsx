@@ -1,6 +1,6 @@
 import { Component, For, Show } from "solid-js"
-import { Icon } from "@awakened-ai/ui/icon"
-import { Tooltip } from "@awakened-ai/ui/tooltip"
+import { Icon } from "@harus-ai/ui/icon"
+import { Tooltip } from "@harus-ai/ui/tooltip"
 import type { ImageAttachmentPart } from "@/context/prompt"
 
 type PromptImageAttachmentsProps = {

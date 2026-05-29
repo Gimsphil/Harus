@@ -1,5 +1,5 @@
 {
-  "name": "@awakened-ai/ui",
+  "name": "@harus-ai/ui",
   "version": "1.0.0",
   "type": "module",
   "license": "MIT",
@@ -47,8 +47,8 @@
   },
   "dependencies": {
     "@kobalte/core": "catalog:",
-    "@awakened-ai/sdk": "workspace:*",
-    "@awakened-ai/core": "workspace:*",
+    "@harus-ai/sdk": "workspace:*",
+    "@harus-ai/core": "workspace:*",
     "@pierre/diffs": "catalog:",
     "@shikijs/transformers": "3.9.2",
     "@solid-primitives/bounds": "0.1.3",

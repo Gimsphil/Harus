@@ -1,0 +1,42 @@
+import { describe, expect, test } from "bun:test"
+import fs from "fs/promises"
+import path from "path"
+import { tmpdir } from "../../fixture/fixture"
+import { resolveThreadDirectory } from "../../../src/cli/cmd/tui/thread"
+
+describe("tui thread", () => {
+  async function check(project?: string) {
+    await using tmp = await tmpdir({ git: true })
+    const link = path.join(path.dirname(tmp.path), path.basename(tmp.path) + "-link")
+    const type = process.platform === "win32" ? "junction" : "dir"
+
+    try {
+      await fs.symlink(tmp.path, link, type)
+      expect(resolveThreadDirectory(project, link, tmp.path)).toBe(tmp.path)
+    } finally {
+      await fs.rm(link, { recursive: true, force: true }).catch(() => undefined)
+    }
+  }
+
+  test("uses the real cwd when PWD points at a symlink", async () => {
+    await check()
+  })
+
+  test("uses the real cwd after resolving a relative project from PWD", async () => {
+    await check(".")
+  })
+
+  test("uses HARUS_START_DIRECTORY when the process cwd differs", async () => {
+    await using tmp = await tmpdir({ git: true })
+    const packageDir = path.join(tmp.path, "packages", "harus")
+    await fs.mkdir(packageDir, { recursive: true })
+    const prev = process.env.HARUS_START_DIRECTORY
+    process.env.HARUS_START_DIRECTORY = tmp.path
+    try {
+      expect(resolveThreadDirectory(undefined, undefined, packageDir)).toBe(tmp.path)
+    } finally {
+      if (prev === undefined) delete process.env.HARUS_START_DIRECTORY
+      else process.env.HARUS_START_DIRECTORY = prev
+    }
+  })
+})

@@ -1,12 +1,12 @@
-# Awakened Web App
+# Harus Web App
 
-SolidJS web application for the Awakened AI coding assistant.
+SolidJS web application for the Harus AI coding assistant.
 
 ## Local Development
 
-The app requires a running Awakened backend server.
+The app requires a running Harus backend server.
 
-1. **Start the backend** (from `packages/awakened`):
+1. **Start the backend** (from `packages/harus`):
 
    ```bash
    bun run --conditions=browser ./src/index.ts serve --port 4096
@@ -20,7 +20,7 @@ The app requires a running Awakened backend server.
 
 3. Open `http://localhost:4444` — it targets the backend at `http://localhost:4096`.
 
-> **Note:** `awakened dev web` proxies `https://app.awakened.ai`, so local UI/CSS changes will not show there. Use the separate dev servers above for local development.
+> **Note:** `harus dev web` proxies `https://app.awakened.ai`, so local UI/CSS changes will not show there. Use the separate dev servers above for local development.
 
 ## Available Scripts
 
@@ -32,7 +32,7 @@ The app requires a running Awakened backend server.
 
 ## E2E Testing
 
-Playwright starts the Vite dev server automatically via `webServer`, and UI tests expect an awakened backend at `localhost:4096` by default.
+Playwright starts the Vite dev server automatically via `webServer`, and UI tests expect an harus backend at `localhost:4096` by default.
 
 ```bash
 bunx playwright install chromium

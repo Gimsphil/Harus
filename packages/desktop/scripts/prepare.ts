@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-import { Script } from "@awakened-ai/script"
+import { Script } from "@harus-ai/script"
 
 await import("./prebuild")
 

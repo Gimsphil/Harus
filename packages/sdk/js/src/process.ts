@@ -1,7 +1,7 @@
 import { type ChildProcess, spawnSync } from "node:child_process"
 
-// Duplicated from `packages/awakened/src/util/process.ts` because the SDK cannot
-// import `awakened` without creating a cycle (`awakened` depends on `@awakened-ai/sdk`).
+// Duplicated from `packages/harus/src/util/process.ts` because the SDK cannot
+// import `harus` without creating a cycle (`harus` depends on `@harus-ai/sdk`).
 export function stop(proc: ChildProcess) {
   if (proc.exitCode !== null || proc.signalCode !== null) return
   if (process.platform === "win32" && proc.pid) {

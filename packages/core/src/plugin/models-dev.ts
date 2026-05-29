@@ -62,10 +62,11 @@ export const ModelsDevPlugin = PluginV2.define({
       const data = yield* modelsDev.get()
       yield* load((catalog) => {
         for (const item of Object.values(data)) {
-          const providerID = ProviderV2.ID.make(item.id)
+          const id = item.id === "opencode" ? "harus" : item.id
+          const providerID = ProviderV2.ID.make(id)
           catalog.provider.update(providerID, (provider) => {
-            provider.name = item.name
-            provider.env = [...item.env]
+            provider.name = item.id === "opencode" ? "Harus" : item.name
+            provider.env = item.id === "opencode" ? ["HARUS_API_KEY", ...item.env] : [...item.env]
             provider.endpoint = item.npm
               ? {
                   type: "aisdk",

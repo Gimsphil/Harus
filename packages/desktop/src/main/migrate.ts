@@ -23,19 +23,19 @@ function tauriDir(id: string) {
 
 // The Tauri app identifier changes between dev/beta/prod builds.
 const TAURI_APP_IDS: Record<string, string> = {
-  dev: "ai.awakened.desktop.dev",
-  beta: "ai.awakened.desktop.beta",
-  prod: "ai.awakened.desktop",
+  dev: "ai.harus.desktop.dev",
+  beta: "ai.harus.desktop.beta",
+  prod: "ai.harus.desktop",
 }
 function tauriAppId() {
-  return app.isPackaged ? TAURI_APP_IDS[CHANNEL] : "ai.awakened.desktop.dev"
+  return app.isPackaged ? TAURI_APP_IDS[CHANNEL] : "ai.harus.desktop.dev"
 }
 
 // Migrate a single Tauri .dat file into the corresponding electron-store.
-// `awakened.settings.dat` is special: it maps to the `awakened.settings` store
+// `harus.settings.dat` is special: it maps to the `harus.settings` store
 // (the electron-store name without the `.dat` extension). All other .dat files
 // keep their full filename as the electron-store name so they match what the
-// renderer already passes via IPC (e.g. `"default.dat"`, `"awakened.global.dat"`).
+// renderer already passes via IPC (e.g. `"default.dat"`, `"harus.global.dat"`).
 function migrateFile(datPath: string, filename: string) {
   let data: Record<string, unknown>
   try {
@@ -45,10 +45,10 @@ function migrateFile(datPath: string, filename: string) {
     return
   }
 
-  // awakened.settings.dat → the electron settings store ("awakened.settings").
+  // harus.settings.dat → the electron settings store ("harus.settings").
   // All other .dat files keep their full filename as the store name so they match
-  // what the renderer passes via IPC (e.g. "default.dat", "awakened.global.dat").
-  const storeName = filename === "awakened.settings.dat" ? "awakened.settings" : filename
+  // what the renderer passes via IPC (e.g. "default.dat", "harus.global.dat").
+  const storeName = filename === "harus.settings.dat" ? "harus.settings" : filename
   const target = getStore(storeName)
   const migrated: string[] = []
   const skipped: string[] = []

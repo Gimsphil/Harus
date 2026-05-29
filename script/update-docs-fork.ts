@@ -1,21 +1,21 @@
 #!/usr/bin/env bun
 
-const repo = "Tlkh201313/AWAKENED-CLI"
+const repo = "Tlkh201313/HARUS-CLI"
 const repoUrl = `https://github.com/${repo}`
 const upstream = "https://github.com/anomalyco/opencode"
 
 const replacements: Array<[string | RegExp, string]> = [
-  ["Tlkh201313/AWAKENED-CLI", repo],
-  ["github.com/Tlkh201313/AWAKENED-CLI", `github.com/${repo}`],
+  ["Tlkh201313/HARUS-CLI", repo],
+  ["github.com/Tlkh201313/HARUS-CLI", `github.com/${repo}`],
   ["https://awakened.ai/discord", repoUrl],
-  ["https://discord.gg/awakened", repoUrl],
-  ["https://x.com/awakened", repoUrl],
+  ["https://discord.gg/harus", repoUrl],
+  ["https://x.com/harus", repoUrl],
   ["https://awakened.ai/install", `${repoUrl}#installation`],
   ["https://awakened.ai/download", `${repoUrl}/releases`],
   ["https://awakened.ai/docs", `${repoUrl}#documentation`],
   ["https://awakened.ai/docs/agents", `${repoUrl}#agents`],
   ["https://awakened.ai", repoUrl],
-  ["anomalyco/tap/awakened", `${repo} (build from source)`],
+  ["anomalyco/tap/harus", `${repo} (build from source)`],
 ]
 
 const forkBanner = `> **Awakening CLI** is an independent fork of [OpenCode](${upstream}), maintained at [${repo}](${repoUrl}).\n\n`

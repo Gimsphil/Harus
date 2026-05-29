@@ -29,7 +29,7 @@ import {
   Todo,
   QuestionAnswer,
   QuestionInfo,
-} from "@awakened-ai/sdk/v2"
+} from "@harus-ai/sdk/v2"
 import { useData } from "../context"
 import { useFileComponent } from "../context/file"
 import { useDialog } from "../context/dialog"
@@ -45,9 +45,9 @@ import { Checkbox } from "./checkbox"
 import { DiffChanges } from "./diff-changes"
 import { Markdown } from "./markdown"
 import { ImagePreview } from "./image-preview"
-import { getDirectory as _getDirectory, getFilename } from "@awakened-ai/core/util/path"
-import { checksum } from "@awakened-ai/core/util/encode"
-import { listAwakenedCapabilityBadges } from "@awakened-ai/core/capability-display"
+import { getDirectory as _getDirectory, getFilename } from "@harus-ai/core/util/path"
+import { checksum } from "@harus-ai/core/util/encode"
+import { listHarusCapabilityBadges } from "@harus-ai/core/capability-display"
 import { Tooltip } from "./tooltip"
 import { IconButton } from "./icon-button"
 import { Spinner } from "./spinner"
@@ -1052,7 +1052,7 @@ export function UserMessageDisplay(props: { message: UserMessage; parts: PartTyp
 
   const text = createMemo(() => textPart()?.text || "")
 
-  const capabilityBadges = createMemo(() => listAwakenedCapabilityBadges(props.parts ?? []))
+  const capabilityBadges = createMemo(() => listHarusCapabilityBadges(props.parts ?? []))
 
   const files = createMemo(() => (props.parts?.filter((p) => p.type === "file") as FilePart[]) ?? [])
 

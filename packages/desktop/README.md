@@ -1,6 +1,6 @@
-# Awakened Desktop
+# Harus Desktop
 
-The Awakened Desktop app, built with Electron.
+The Harus Desktop app, built with Electron.
 
 ## Development
 

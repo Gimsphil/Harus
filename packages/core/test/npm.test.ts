@@ -3,10 +3,10 @@ import path from "path"
 import { describe, expect, test } from "bun:test"
 import { NodeFileSystem } from "@effect/platform-node"
 import { Effect, Layer, Option } from "effect"
-import { AppFileSystem } from "@awakened-ai/core/filesystem"
-import { Global } from "@awakened-ai/core/global"
-import { Npm } from "@awakened-ai/core/npm"
-import { EffectFlock } from "@awakened-ai/core/util/effect-flock"
+import { AppFileSystem } from "@harus-ai/core/filesystem"
+import { Global } from "@harus-ai/core/global"
+import { Npm } from "@harus-ai/core/npm"
+import { EffectFlock } from "@harus-ai/core/util/effect-flock"
 import { tmpdir } from "./fixture/tmpdir"
 
 const win = process.platform === "win32"
@@ -30,14 +30,14 @@ const npmLayer = (cache: string) =>
 
 describe("Npm.sanitize", () => {
   test("keeps normal scoped package specs unchanged", () => {
-    expect(Npm.sanitize("@awakened/acme")).toBe("@awakened/acme")
-    expect(Npm.sanitize("@awakened/acme@1.0.0")).toBe("@awakened/acme@1.0.0")
+    expect(Npm.sanitize("@harus/acme")).toBe("@harus/acme")
+    expect(Npm.sanitize("@harus/acme@1.0.0")).toBe("@harus/acme@1.0.0")
     expect(Npm.sanitize("prettier")).toBe("prettier")
   })
 
   test("handles git https specs", () => {
-    const spec = "acme@git+https://github.com/awakened/acme.git"
-    const expected = win ? "acme@git+https_//github.com/awakened/acme.git" : spec
+    const spec = "acme@git+https://github.com/harus/acme.git"
+    const expected = win ? "acme@git+https_//github.com/harus/acme.git" : spec
     expect(Npm.sanitize(spec)).toBe(expected)
   })
 })

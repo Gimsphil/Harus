@@ -1,4 +1,4 @@
-- Awakening CLI fork — repo: [Tlkh201313/AWAKENED-CLI](https://github.com/Tlkh201313/AWAKENED-CLI), upstream: [OpenCode](https://github.com/anomalyco/opencode).
+- Awakening CLI fork — repo: [Tlkh201313/HARUS-CLI](https://github.com/Tlkh201313/HARUS-CLI), upstream: [OpenCode](https://github.com/anomalyco/opencode).
 - To regenerate the JavaScript SDK, run `./packages/sdk/js/script/build.ts`.
 - ALWAYS USE PARALLEL TOOLS WHEN APPLICABLE.
 - The default branch in this repo is `dev`.
@@ -9,7 +9,7 @@
 
 Use conventional commit-style messages and PR titles: `type(scope): summary`.
 
-Valid types are `feat`, `fix`, `docs`, `chore`, `refactor`, and `test`. Scopes are optional; use the affected package or area when helpful, e.g. `core`, `awakened`, `tui`, `app`, `desktop`, `sdk`, or `plugin`.
+Valid types are `feat`, `fix`, `docs`, `chore`, `refactor`, and `test`. Scopes are optional; use the affected package or area when helpful, e.g. `core`, `harus`, `tui`, `app`, `desktop`, `sdk`, or `plugin`.
 
 Examples: `fix(tui): simplify thinking toggle styling`, `docs: update contributing guide`, `chore(sdk): regenerate types`.
 
@@ -129,8 +129,8 @@ const table = sqliteTable("session", {
 
 - Avoid mocks as much as possible
 - Test actual implementation, do not duplicate logic into tests
-- Tests cannot run from repo root (guard: `do-not-run-tests-from-root`); run from package dirs like `packages/awakened`.
+- Tests cannot run from repo root (guard: `do-not-run-tests-from-root`); run from package dirs like `packages/harus`.
 
 ## Type Checking
 
-- Always run `bun typecheck` from package directories (e.g., `packages/awakened`), never `tsc` directly.
+- Always run `bun typecheck` from package directories (e.g., `packages/harus`), never `tsc` directly.

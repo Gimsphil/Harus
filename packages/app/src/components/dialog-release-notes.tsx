@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js"
-import { Dialog } from "@awakened-ai/ui/dialog"
-import { Button } from "@awakened-ai/ui/button"
-import { useDialog } from "@awakened-ai/ui/context/dialog"
+import { Dialog } from "@harus-ai/ui/dialog"
+import { Button } from "@harus-ai/ui/button"
+import { useDialog } from "@harus-ai/ui/context/dialog"
 import { useLanguage } from "@/context/language"
 import { useSettings } from "@/context/settings"
 

@@ -27,7 +27,7 @@ out/
 /result
 refs
 Session.vim
-/awakened.json
+/harus.json
 config.json
 a.out
 target
@@ -50,13 +50,13 @@ target
 .husky/_
 
 # Local dev files
-awakened-dev
+harus-dev
 UPCOMING_CHANGELOG.md
 logs/
 *.log
 debug-*.log
 bun-install.log
-.awakened/
+.harus/
 *.bun-build
 tsconfig.tsbuildinfo
 
@@ -92,9 +92,9 @@ Dockerfile
 vscode-extension/
 
 # Non-core packages
-packages/awakened/config.json
-packages/awakened/Dockerfile
-packages/awakened/.test-cli/
+packages/harus/config.json
+packages/harus/Dockerfile
+packages/harus/.test-cli/
 packages/console/
 packages/containers/
 packages/storybook/

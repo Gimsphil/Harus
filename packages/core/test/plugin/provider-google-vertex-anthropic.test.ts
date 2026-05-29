@@ -1,9 +1,9 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { Catalog } from "@awakened-ai/core/catalog"
-import { PluginV2 } from "@awakened-ai/core/plugin"
-import { GoogleVertexAnthropicPlugin, GoogleVertexPlugin } from "@awakened-ai/core/plugin/provider/google-vertex"
-import { ProviderV2 } from "@awakened-ai/core/provider"
+import { Catalog } from "@harus-ai/core/catalog"
+import { PluginV2 } from "@harus-ai/core/plugin"
+import { GoogleVertexAnthropicPlugin, GoogleVertexPlugin } from "@harus-ai/core/plugin/provider/google-vertex"
+import { ProviderV2 } from "@harus-ai/core/provider"
 import { fakeSelectorSdk, it, model, withEnv } from "./provider-helper"
 
 describe("GoogleVertexAnthropicPlugin", () => {

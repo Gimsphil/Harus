@@ -38,7 +38,7 @@ export namespace AppFileSystem {
     readonly globMatch: (pattern: string, filepath: string) => boolean
   }
 
-  export class Service extends Context.Service<Service, Interface>()("@awakened/FileSystem") {}
+  export class Service extends Context.Service<Service, Interface>()("@harus/FileSystem") {}
 
   export const use = serviceUse(Service)
 

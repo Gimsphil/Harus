@@ -9,9 +9,9 @@ import path from "path"
 
 import { createClient } from "@hey-api/openapi-ts"
 
-const awakened = path.resolve(dir, "../../awakened")
+const harus = path.resolve(dir, "../../harus")
 
-await $`bun dev generate > ${dir}/openapi.json`.cwd(awakened)
+await $`bun dev generate > ${dir}/openapi.json`.cwd(harus)
 
 await createClient({
   input: "./openapi.json",
@@ -27,7 +27,7 @@ await createClient({
     },
     {
       name: "@hey-api/sdk",
-      instance: "AwakenedClient",
+      instance: "HarusClient",
       exportFromIndex: false,
       auth: false,
       paramsStructure: "flat",

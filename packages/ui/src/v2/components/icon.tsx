@@ -39,8 +39,8 @@ const icons = {
   },
 }
 
-const spriteID = "awakened-v2-icon-sprite"
-const symbol = (name: keyof typeof icons) => `awakened-v2-icon-${name}`
+const spriteID = "harus-v2-icon-sprite"
+const symbol = (name: keyof typeof icons) => `harus-v2-icon-${name}`
 let spriteInserted = false
 
 function ensureSprite() {

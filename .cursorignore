@@ -54,11 +54,11 @@ storybook-static/
 coverage/
 *.tgz
 
-# Awakened native/whisper build artifacts
-packages/awakened/out/
+# Harus native/whisper build artifacts
+packages/harus/out/
 
 # Desktop bundled CLI binaries
-packages/desktop/resources/awakened-cli*
+packages/desktop/resources/harus-cli*
 packages/desktop/resources/icons/
 
 # --- 3. IDE, editor, OS & VCS metadata ---
@@ -81,10 +81,10 @@ Session.vim
 .env
 .env.*
 !.env.example
-.awakened/
+.harus/
 config.json
-awakened-dev
-awakened.json
+harus-dev
+harus.json
 /result
 logs/
 *.log
@@ -102,7 +102,7 @@ refs/
 # --- 5. Unrelated / scratch directories in this workspace ---
 antigravity_for_loop_src/
 gsd-template/
-packages/awakened/research/
+packages/harus/research/
 
 # --- 6. Binaries, archives & model weights ---
 *.exe
@@ -155,9 +155,9 @@ packages/sdk/js/src/v2/gen/
 # --- 9. Large test fixtures & HTTP replay recordings ---
 **/test/fixtures/recordings/
 **/fixtures/recordings/
-packages/awakened/test/image/fixtures/
-packages/awakened/test/tool/fixtures/large-image.png
-packages/awakened/test.zip
+packages/harus/test/image/fixtures/
+packages/harus/test/tool/fixtures/large-image.png
+packages/harus/test.zip
 packages/app/e2e/test-results/
 packages/app/e2e/playwright-report/
 

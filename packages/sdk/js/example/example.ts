@@ -1,8 +1,8 @@
-import { createAwakenedClient, createAwakenedServer } from "@awakened-ai/sdk"
+import { createHarusClient, createHarusServer } from "@harus-ai/sdk"
 import { pathToFileURL } from "bun"
 
-const server = await createAwakenedServer()
-const client = createAwakenedClient({ baseUrl: server.url })
+const server = await createHarusServer()
+const client = createHarusClient({ baseUrl: server.url })
 
 const input = await Array.fromAsync(new Bun.Glob("packages/core/*.ts").scan())
 

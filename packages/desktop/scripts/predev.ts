@@ -1,5 +1,5 @@
 import { $ } from "bun"
 
-await $`bun ./scripts/copy-icons.ts ${process.env.AWAKENED_CHANNEL ?? "dev"}`
+await $`bun ./scripts/copy-icons.ts ${process.env.HARUS_CHANNEL ?? "dev"}`
 
-await $`cd ../awakened && bun script/build-node.ts`
+await $`cd ../harus && bun script/build-node.ts`

@@ -1,4 +1,4 @@
-import { Binary } from "@awakened-ai/core/util/binary"
+import { Binary } from "@harus-ai/core/util/binary"
 import { produce, reconcile, type SetStoreFunction, type Store } from "solid-js/store"
 import type {
   Message,
@@ -10,7 +10,7 @@ import type {
   SessionStatus,
   SnapshotFileDiff,
   Todo,
-} from "@awakened-ai/sdk/v2/client"
+} from "@harus-ai/sdk/v2/client"
 import type { State, VcsCache } from "./types"
 import { trimSessions } from "./session-trim"
 import { dropSessionCaches } from "./session-cache"

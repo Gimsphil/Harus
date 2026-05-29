@@ -73,7 +73,7 @@ export interface Interface {
   }
 }
 
-export class Service extends Context.Service<Service, Interface>()("@awakened/v2/Catalog") {}
+export class Service extends Context.Service<Service, Interface>()("@harus/v2/Catalog") {}
 
 export const layer = Layer.effect(
   Service,
@@ -278,7 +278,19 @@ export const layer = Layer.effect(
         available: Effect.fn("CatalogV2.model.available")(function* () {
           return (yield* result.model.all()).filter((model) => {
             const record = Option.getOrUndefined(HashMap.get(records, model.providerID))
-            return record?.provider.enabled !== false && model.enabled
+            if (!record || record.provider.enabled === false || !model.enabled) return false
+            
+            // Always allow Harus and Gitlawb Opengateway
+            if (model.providerID === "harus" || model.providerID === "gitlawb-opengateway") return true
+
+            // Other providers must have a configured API key to be available
+            const apiKey = record.provider.options.aisdk.provider.apiKey || model.options.aisdk.provider.apiKey;
+            if (!apiKey || typeof apiKey !== "string" || apiKey.trim() === "") return false
+
+            // OpenRouter key check: must start with sk-
+            if (model.providerID === "openrouter" && !apiKey.startsWith("sk-")) return false
+
+            return true
           })
         }),
 
@@ -304,7 +316,7 @@ export const layer = Layer.effect(
           const record = Option.getOrUndefined(HashMap.get(records, providerID))
           if (!record) return Option.none<ModelV2.Info>()
 
-          if (providerID === ProviderV2.ID.awakened) {
+          if (providerID === ProviderV2.ID.harus) {
             const gpt5Nano = record.models.get(ModelV2.ID.make("gpt-5-nano"))
             if (gpt5Nano?.enabled && gpt5Nano.status === "active") return Option.some(resolve(gpt5Nano))
           }

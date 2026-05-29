@@ -1,4 +1,4 @@
-import type { FileContent } from "@awakened-ai/sdk/v2"
+import type { FileContent } from "@harus-ai/sdk/v2"
 
 export type FileSelection = {
   startLine: number

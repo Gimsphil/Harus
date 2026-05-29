@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test"
-import { base64Encode } from "@awakened-ai/core/util/encode"
+import { base64Encode } from "@harus-ai/core/util/encode"
 import { fixture, pageMessages } from "./session-timeline.fixture"
 import { trackPageErrors, expectNoSmokeErrors } from "../utils/errors"
-import { mockAwakenedServer } from "../utils/mock-server"
+import { mockHarusServer } from "../utils/mock-server"
 
 const forbiddenText = ["Load details", "Show earlier steps"]
 
@@ -31,7 +31,7 @@ test.describe("smoke: session timeline", () => {
 
   test("renders seeded timeline in order while paging through history", async ({ page }) => {
     const errors = trackPageErrors(page)
-    await mockAwakenedServer(page, {
+    await mockHarusServer(page, {
       sessions: fixture.sessions,
       provider: fixture.provider,
       directory: fixture.directory,
@@ -68,7 +68,7 @@ async function configureSmokePage(page: Page, directory: string) {
 
   await page.addInitScript((directory) => {
     localStorage.setItem(
-      "awakened.global.dat:server",
+      "harus.global.dat:server",
       JSON.stringify({
         projects: {
           local: [{ worktree: directory, expanded: true }],

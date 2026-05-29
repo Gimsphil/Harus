@@ -1,13 +1,13 @@
 import { Component, Show, createMemo, createResource, onMount, type JSX } from "solid-js"
 import { createStore } from "solid-js/store"
-import { Button } from "@awakened-ai/ui/button"
-import { Icon } from "@awakened-ai/ui/icon"
-import { Select } from "@awakened-ai/ui/select"
-import { Switch } from "@awakened-ai/ui/switch"
-import { TextField } from "@awakened-ai/ui/text-field"
-import { Tooltip } from "@awakened-ai/ui/tooltip"
-import { useTheme, type ColorScheme } from "@awakened-ai/ui/theme/context"
-import { showToast } from "@awakened-ai/ui/toast"
+import { Button } from "@harus-ai/ui/button"
+import { Icon } from "@harus-ai/ui/icon"
+import { Select } from "@harus-ai/ui/select"
+import { Switch } from "@harus-ai/ui/switch"
+import { TextField } from "@harus-ai/ui/text-field"
+import { Tooltip } from "@harus-ai/ui/tooltip"
+import { useTheme, type ColorScheme } from "@harus-ai/ui/theme/context"
+import { showToast } from "@harus-ai/ui/toast"
 import { useParams } from "@solidjs/router"
 import { useLanguage } from "@/context/language"
 import { usePermission } from "@/context/permission"
@@ -803,7 +803,7 @@ export const SettingsGeneral: Component = () => {
 
         <DisplaySection />
 
-        <Show when={desktop() && import.meta.env.VITE_AWAKENED_CHANNEL === "beta"}>
+        <Show when={desktop() && import.meta.env.VITE_HARUS_CHANNEL === "beta"}>
           <AdvancedSection />
         </Show>
       </div>

@@ -25,7 +25,7 @@ function selection(selection: unknown) {
 
 export function createCommentMetadata(input: PromptComment) {
   return {
-    awakenedComment: {
+    harusComment: {
       path: input.path,
       selection: input.selection,
       comment: input.comment,
@@ -37,7 +37,7 @@ export function createCommentMetadata(input: PromptComment) {
 
 export function readCommentMetadata(value: unknown) {
   if (!value || typeof value !== "object") return
-  const meta = (value as { awakenedComment?: unknown }).awakenedComment
+  const meta = (value as { harusComment?: unknown }).harusComment
   if (!meta || typeof meta !== "object") return
   const path = (meta as { path?: unknown }).path
   const comment = (meta as { comment?: unknown }).comment

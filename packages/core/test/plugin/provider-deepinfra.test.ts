@@ -1,8 +1,8 @@
 import { describe, expect, mock } from "bun:test"
 import { Effect, Layer } from "effect"
-import { AISDK } from "@awakened-ai/core/aisdk"
-import { PluginV2 } from "@awakened-ai/core/plugin"
-import { DeepInfraPlugin } from "@awakened-ai/core/plugin/provider/deepinfra"
+import { AISDK } from "@harus-ai/core/aisdk"
+import { PluginV2 } from "@harus-ai/core/plugin"
+import { DeepInfraPlugin } from "@harus-ai/core/plugin/provider/deepinfra"
 import { testEffect } from "../lib/effect"
 import { it, model } from "./provider-helper"
 

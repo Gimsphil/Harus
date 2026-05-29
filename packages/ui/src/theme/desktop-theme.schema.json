@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://awakened.ai/desktop-theme.json",
-  "title": "Awakened Desktop Theme",
-  "description": "A theme definition for the Awakened desktop application",
+  "title": "Harus Desktop Theme",
+  "description": "A theme definition for the Harus desktop application",
   "type": "object",
   "required": ["name", "id", "light", "dark"],
   "properties": {

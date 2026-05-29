@@ -1,14 +1,14 @@
-import type { ProviderAuthAuthorization, ProviderAuthMethod } from "@awakened-ai/sdk/v2/client"
-import { Button } from "@awakened-ai/ui/button"
-import { useDialog } from "@awakened-ai/ui/context/dialog"
-import { Dialog } from "@awakened-ai/ui/dialog"
-import { Icon } from "@awakened-ai/ui/icon"
-import { IconButton } from "@awakened-ai/ui/icon-button"
-import { List, type ListRef } from "@awakened-ai/ui/list"
-import { ProviderIcon } from "@awakened-ai/ui/provider-icon"
-import { Spinner } from "@awakened-ai/ui/spinner"
-import { TextField } from "@awakened-ai/ui/text-field"
-import { showToast } from "@awakened-ai/ui/toast"
+import type { ProviderAuthAuthorization, ProviderAuthMethod } from "@harus-ai/sdk/v2/client"
+import { Button } from "@harus-ai/ui/button"
+import { useDialog } from "@harus-ai/ui/context/dialog"
+import { Dialog } from "@harus-ai/ui/dialog"
+import { Icon } from "@harus-ai/ui/icon"
+import { IconButton } from "@harus-ai/ui/icon-button"
+import { List, type ListRef } from "@harus-ai/ui/list"
+import { ProviderIcon } from "@harus-ai/ui/provider-icon"
+import { Spinner } from "@harus-ai/ui/spinner"
+import { TextField } from "@harus-ai/ui/text-field"
+import { showToast } from "@harus-ai/ui/toast"
 import { createEffect, createMemo, createResource, Match, onCleanup, onMount, Switch } from "solid-js"
 import { createStore, produce } from "solid-js/store"
 import { Link } from "@/components/link"
@@ -420,16 +420,16 @@ export function DialogConnectProvider(props: { provider: string }) {
     return (
       <div class="flex flex-col gap-6">
         <Switch>
-          <Match when={provider().id === "awakened"}>
+          <Match when={provider().id === "harus"}>
             <div class="flex flex-col gap-4">
-              <div class="text-14-regular text-text-base">{language.t("provider.connect.awakenedZen.line1")}</div>
-              <div class="text-14-regular text-text-base">{language.t("provider.connect.awakenedZen.line2")}</div>
+              <div class="text-14-regular text-text-base">{language.t("provider.connect.harusZen.line1")}</div>
+              <div class="text-14-regular text-text-base">{language.t("provider.connect.harusZen.line2")}</div>
               <div class="text-14-regular text-text-base">
-                {language.t("provider.connect.awakenedZen.visit.prefix")}
+                {language.t("provider.connect.harusZen.visit.prefix")}
                 <Link href="https://awakened.ai/zen" tabIndex={-1}>
-                  {language.t("provider.connect.awakenedZen.visit.link")}
+                  {language.t("provider.connect.harusZen.visit.link")}
                 </Link>
-                {language.t("provider.connect.awakenedZen.visit.suffix")}
+                {language.t("provider.connect.harusZen.visit.suffix")}
               </div>
             </div>
           </Match>

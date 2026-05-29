@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 
-import { Script } from "@awakened-ai/script"
+import { Script } from "@harus-ai/script"
 import { $ } from "bun"
 import { fileURLToPath } from "url"
 

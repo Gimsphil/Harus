@@ -1,8 +1,8 @@
 import { For, Show, createEffect, createMemo } from "solid-js"
 import { createStore } from "solid-js/store"
-import { Button } from "@awakened-ai/ui/button"
-import { DockTray } from "@awakened-ai/ui/dock-surface"
-import { IconButton } from "@awakened-ai/ui/icon-button"
+import { Button } from "@harus-ai/ui/button"
+import { DockTray } from "@harus-ai/ui/dock-surface"
+import { IconButton } from "@harus-ai/ui/icon-button"
 import { useLanguage } from "@/context/language"
 
 export function SessionRevertDock(props: {

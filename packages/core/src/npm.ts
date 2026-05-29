@@ -35,7 +35,7 @@ export interface Interface {
   readonly which: (pkg: string, bin?: string) => Effect.Effect<Option.Option<string>>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@awakened/Npm") {}
+export class Service extends Context.Service<Service, Interface>()("@harus/Npm") {}
 
 const illegal = process.platform === "win32" ? new Set(["<", ">", ":", '"', "|", "?", "*"]) : undefined
 

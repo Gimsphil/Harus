@@ -1,8 +1,8 @@
 import { useFile } from "@/context/file"
 import { encodeFilePath } from "@/context/file/path"
-import { Collapsible } from "@awakened-ai/ui/collapsible"
-import { FileIcon } from "@awakened-ai/ui/file-icon"
-import { Icon } from "@awakened-ai/ui/icon"
+import { Collapsible } from "@harus-ai/ui/collapsible"
+import { FileIcon } from "@harus-ai/ui/file-icon"
+import { Icon } from "@harus-ai/ui/icon"
 import {
   createEffect,
   createMemo,
@@ -17,7 +17,7 @@ import {
   type ParentProps,
 } from "solid-js"
 import { Dynamic } from "solid-js/web"
-import type { FileNode } from "@awakened-ai/sdk/v2"
+import type { FileNode } from "@harus-ai/sdk/v2"
 
 const MAX_DEPTH = 128
 

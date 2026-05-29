@@ -1,7 +1,7 @@
 import { Config, Effect, Formatter, Layer, Schema, Stream } from "effect"
-import { LLM, LLMClient, ProviderID, Tool } from "@awakened-ai/llm"
-import { Route, Auth, Endpoint, Framing, Protocol, RequestExecutor, WebSocketExecutor } from "@awakened-ai/llm/route"
-import { OpenAI } from "@awakened-ai/llm/providers"
+import { LLM, LLMClient, ProviderID, Tool } from "@harus-ai/llm"
+import { Route, Auth, Endpoint, Framing, Protocol, RequestExecutor, WebSocketExecutor } from "@harus-ai/llm/route"
+import { OpenAI } from "@harus-ai/llm/providers"
 
 /**
  * A runnable walkthrough of the LLM package use-site API.
@@ -57,7 +57,7 @@ const rawOverlayExample = LLM.request({
   prompt: "Show the final HTTP overlay shape.",
   http: {
     body: { metadata: { example: "tutorial" } },
-    headers: { "x-awakened-tutorial": "1" },
+    headers: { "x-harus-tutorial": "1" },
     query: { debug: "1" },
   },
 })

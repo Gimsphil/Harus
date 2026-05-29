@@ -1,19 +1,19 @@
-export const AWAKENED_CAPABILITY_METADATA_KEY = "awakenedCapability" as const
+export const HARUS_CAPABILITY_METADATA_KEY = "harusCapability" as const
 
-export type AwakenedCapabilityBadge = {
+export type HarusCapabilityBadge = {
   id: string
   label: string
 }
 
-export function awakenedCapabilityMetadata(id: string, label: string) {
+export function harusCapabilityMetadata(id: string, label: string) {
   return {
-    [AWAKENED_CAPABILITY_METADATA_KEY]: { id, label },
+    [HARUS_CAPABILITY_METADATA_KEY]: { id, label },
   }
 }
 
-export function readAwakenedCapabilityMetadata(metadata?: Record<string, unknown>): AwakenedCapabilityBadge | undefined {
+export function readHarusCapabilityMetadata(metadata?: Record<string, unknown>): HarusCapabilityBadge | undefined {
   if (!metadata) return
-  const raw = metadata[AWAKENED_CAPABILITY_METADATA_KEY]
+  const raw = metadata[HARUS_CAPABILITY_METADATA_KEY]
   if (!raw || typeof raw !== "object") return
   const id = "id" in raw && typeof raw.id === "string" ? raw.id : undefined
   const label = "label" in raw && typeof raw.label === "string" ? raw.label : undefined
@@ -21,14 +21,14 @@ export function readAwakenedCapabilityMetadata(metadata?: Record<string, unknown
   return { id, label }
 }
 
-export function listAwakenedCapabilityBadges(
+export function listHarusCapabilityBadges(
   parts: ReadonlyArray<{ type: string; synthetic?: boolean; metadata?: Record<string, unknown> }>,
 ) {
   const seen = new Set<string>()
-  const badges: AwakenedCapabilityBadge[] = []
+  const badges: HarusCapabilityBadge[] = []
   for (const part of parts) {
     if (part.type !== "text" || !part.synthetic) continue
-    const badge = readAwakenedCapabilityMetadata(part.metadata)
+    const badge = readHarusCapabilityMetadata(part.metadata)
     if (!badge || seen.has(badge.id)) continue
     seen.add(badge.id)
     badges.push(badge)

@@ -18,36 +18,36 @@ if (!semver.satisfies(process.versions.bun, expectedBunVersionRange)) {
 }
 
 const env = {
-  AWAKENED_CHANNEL: process.env["AWAKENED_CHANNEL"],
-  AWAKENED_BUMP: process.env["AWAKENED_BUMP"],
-  AWAKENED_VERSION: process.env["AWAKENED_VERSION"],
-  AWAKENED_RELEASE: process.env["AWAKENED_RELEASE"],
+  HARUS_CHANNEL: process.env["HARUS_CHANNEL"],
+  HARUS_BUMP: process.env["HARUS_BUMP"],
+  HARUS_VERSION: process.env["HARUS_VERSION"],
+  HARUS_RELEASE: process.env["HARUS_RELEASE"],
 }
 const CHANNEL = await (async () => {
-  if (env.AWAKENED_CHANNEL) return env.AWAKENED_CHANNEL
-  if (env.AWAKENED_BUMP) return "latest"
-  if (env.AWAKENED_VERSION && !env.AWAKENED_VERSION.startsWith("0.0.0-")) return "latest"
+  if (env.HARUS_CHANNEL) return env.HARUS_CHANNEL
+  if (env.HARUS_BUMP) return "latest"
+  if (env.HARUS_VERSION && !env.HARUS_VERSION.startsWith("0.0.0-")) return "latest"
   return await $`git branch --show-current`.text().then((x) => x.trim())
 })()
 const IS_PREVIEW = CHANNEL !== "latest"
 
 const VERSION = await (async () => {
-  if (env.AWAKENED_VERSION) return env.AWAKENED_VERSION
+  if (env.HARUS_VERSION) return env.HARUS_VERSION
   if (IS_PREVIEW) return `0.0.0-${CHANNEL}-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "")}`
-  const version = await fetch("https://registry.npmjs.org/awakened-ai/latest")
+  const version = await fetch("https://registry.npmjs.org/harus-ai/latest")
     .then((res) => {
       if (!res.ok) throw new Error(res.statusText)
       return res.json()
     })
     .then((data: any) => data.version)
   const [major, minor, patch] = version.split(".").map((x: string) => Number(x) || 0)
-  const t = env.AWAKENED_BUMP?.toLowerCase()
+  const t = env.HARUS_BUMP?.toLowerCase()
   if (t === "major") return `${major + 1}.0.0`
   if (t === "minor") return `${major}.${minor + 1}.0`
   return `${major}.${minor}.${patch + 1}`
 })()
 
-const bot = ["actions-user", "awakened", "awakened-agent[bot]"]
+const bot = ["actions-user", "harus", "harus-agent[bot]"]
 const teamPath = path.resolve(import.meta.dir, "../../../.github/TEAM_MEMBERS")
 const team = [
   ...(await Bun.file(teamPath)
@@ -68,10 +68,10 @@ export const Script = {
     return IS_PREVIEW
   },
   get release(): boolean {
-    return !!env.AWAKENED_RELEASE
+    return !!env.HARUS_RELEASE
   },
   get team() {
     return team
   },
 }
-console.log(`awakened script`, JSON.stringify(Script, null, 2))
+console.log(`harus script`, JSON.stringify(Script, null, 2))

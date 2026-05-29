@@ -57,7 +57,7 @@ async function start(command: StartCommand) {
     ensureLoopbackNoProxy()
     useSystemCertificates()
     useEnvProxy()
-    const { Database, JsonMigration, Log, Server } = await import("virtual:awakened-server")
+    const { Database, JsonMigration, Log, Server } = await import("virtual:harus-server")
     await Log.init({ level: "WARN" })
 
     if (command.needsMigration) {
@@ -78,7 +78,7 @@ async function start(command: StartCommand) {
     listener = await Server.listen({
       port: command.port,
       hostname: command.hostname,
-      username: "awakened",
+      username: "harus",
       password: command.password,
       cors: ["oc://renderer"],
     })
@@ -101,8 +101,8 @@ async function stop() {
 
 function prepareSidecarEnv(password: string, userDataPath: string) {
   Object.assign(process.env, {
-    AWAKENED_SERVER_USERNAME: "awakened",
-    AWAKENED_SERVER_PASSWORD: password,
+    HARUS_SERVER_USERNAME: "harus",
+    HARUS_SERVER_PASSWORD: password,
     XDG_STATE_HOME: process.env.XDG_STATE_HOME ?? userDataPath,
   })
 }

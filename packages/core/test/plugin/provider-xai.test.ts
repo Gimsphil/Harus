@@ -1,9 +1,9 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { ModelV2 } from "@awakened-ai/core/model"
-import { PluginV2 } from "@awakened-ai/core/plugin"
-import { XAIPlugin } from "@awakened-ai/core/plugin/provider/xai"
-import { ProviderV2 } from "@awakened-ai/core/provider"
+import { ModelV2 } from "@harus-ai/core/model"
+import { PluginV2 } from "@harus-ai/core/plugin"
+import { XAIPlugin } from "@harus-ai/core/plugin/provider/xai"
+import { ProviderV2 } from "@harus-ai/core/provider"
 import { testEffect } from "../lib/effect"
 import { fakeSelectorSdk } from "./provider-helper"
 

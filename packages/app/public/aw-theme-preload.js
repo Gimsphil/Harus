@@ -1,15 +1,15 @@
 ;(function () {
-  var key = "awakened-theme-id"
+  var key = "harus-theme-id"
   var themeId = localStorage.getItem(key) || "aw-2"
 
   if (themeId === "aw-1") {
     themeId = "aw-2"
     localStorage.setItem(key, themeId)
-    localStorage.removeItem("awakened-theme-css-light")
-    localStorage.removeItem("awakened-theme-css-dark")
+    localStorage.removeItem("harus-theme-css-light")
+    localStorage.removeItem("harus-theme-css-dark")
   }
 
-  var scheme = localStorage.getItem("awakened-color-scheme") || "system"
+  var scheme = localStorage.getItem("harus-color-scheme") || "system"
   var isDark = scheme === "dark" || (scheme === "system" && matchMedia("(prefers-color-scheme: dark)").matches)
   var mode = isDark ? "dark" : "light"
 
@@ -22,7 +22,7 @@
 
   if (themeId === "aw-2") return
 
-  var css = localStorage.getItem("awakened-theme-css-" + mode)
+  var css = localStorage.getItem("harus-theme-css-" + mode)
   if (css) {
     var style = document.createElement("style")
     style.id = "aw-theme-preload"

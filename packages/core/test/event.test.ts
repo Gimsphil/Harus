@@ -1,7 +1,7 @@
 import { describe, expect } from "bun:test"
 import { Effect, Fiber, Layer, Schema, Stream } from "effect"
-import { EventV2 } from "@awakened-ai/core/event"
-import { Location } from "@awakened-ai/core/location"
+import { EventV2 } from "@harus-ai/core/event"
+import { Location } from "@harus-ai/core/location"
 import { testEffect } from "./lib/effect"
 
 const locationLayer = Layer.succeed(

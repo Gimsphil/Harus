@@ -1,7 +1,7 @@
 import { Match, Show, Switch, createMemo } from "solid-js"
-import { Tooltip, type TooltipProps } from "@awakened-ai/ui/tooltip"
-import { ProgressCircle } from "@awakened-ai/ui/progress-circle"
-import { Button } from "@awakened-ai/ui/button"
+import { Tooltip, type TooltipProps } from "@harus-ai/ui/tooltip"
+import { ProgressCircle } from "@harus-ai/ui/progress-circle"
+import { Button } from "@harus-ai/ui/button"
 
 import { useFile } from "@/context/file"
 import { useLayout } from "@/context/layout"

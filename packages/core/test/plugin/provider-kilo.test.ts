@@ -1,10 +1,10 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { Catalog } from "@awakened-ai/core/catalog"
-import { PluginV2 } from "@awakened-ai/core/plugin"
-import { ProviderPlugins } from "@awakened-ai/core/plugin/provider"
-import { KiloPlugin } from "@awakened-ai/core/plugin/provider/kilo"
-import { ProviderV2 } from "@awakened-ai/core/provider"
+import { Catalog } from "@harus-ai/core/catalog"
+import { PluginV2 } from "@harus-ai/core/plugin"
+import { ProviderPlugins } from "@harus-ai/core/plugin/provider"
+import { KiloPlugin } from "@harus-ai/core/plugin/provider/kilo"
+import { ProviderV2 } from "@harus-ai/core/provider"
 import { expectPluginRegistered, it, provider } from "./provider-helper"
 
 describe("KiloPlugin", () => {
@@ -37,7 +37,7 @@ describe("KiloPlugin", () => {
       expect((yield* catalog.provider.get(ProviderV2.ID.make("kilo"))).options.headers).toEqual({
         Existing: "value",
         "HTTP-Referer": "https://awakened.ai/",
-        "X-Title": "awakened",
+        "X-Title": "harus",
       })
       expect((yield* catalog.provider.get(ProviderV2.ID.openrouter)).options.headers).toEqual({})
     }),
@@ -61,7 +61,7 @@ describe("KiloPlugin", () => {
       const result = yield* catalog.provider.get(ProviderV2.ID.make("kilo"))
       expect(result.options.headers).toEqual({
         "HTTP-Referer": "https://awakened.ai/",
-        "X-Title": "awakened",
+        "X-Title": "harus",
       })
       expect(result.options.headers).not.toHaveProperty("http-referer")
       expect(result.options.headers).not.toHaveProperty("x-title")
@@ -92,7 +92,7 @@ describe("KiloPlugin", () => {
 
       expect((yield* catalog.provider.get(ProviderV2.ID.make("kilo"))).options.headers).toEqual({
         "HTTP-Referer": "https://awakened.ai/",
-        "X-Title": "awakened",
+        "X-Title": "harus",
       })
       expect((yield* catalog.provider.get(ProviderV2.ID.make("custom-kilo"))).options.headers).toEqual({})
     }),

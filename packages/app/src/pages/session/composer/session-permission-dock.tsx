@@ -1,8 +1,8 @@
 import { For, Show } from "solid-js"
-import type { PermissionRequest } from "@awakened-ai/sdk/v2"
-import { Button } from "@awakened-ai/ui/button"
-import { DockPrompt } from "@awakened-ai/ui/dock-prompt"
-import { Icon } from "@awakened-ai/ui/icon"
+import type { PermissionRequest } from "@harus-ai/sdk/v2"
+import { Button } from "@harus-ai/ui/button"
+import { DockPrompt } from "@harus-ai/ui/dock-prompt"
+import { Icon } from "@harus-ai/ui/icon"
 import { useLanguage } from "@/context/language"
 
 export function SessionPermissionDock(props: {

@@ -1,9 +1,9 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { Catalog } from "@awakened-ai/core/catalog"
-import { PluginV2 } from "@awakened-ai/core/plugin"
-import { AnthropicPlugin } from "@awakened-ai/core/plugin/provider/anthropic"
-import { ProviderV2 } from "@awakened-ai/core/provider"
+import { Catalog } from "@harus-ai/core/catalog"
+import { PluginV2 } from "@harus-ai/core/plugin"
+import { AnthropicPlugin } from "@harus-ai/core/plugin/provider/anthropic"
+import { ProviderV2 } from "@harus-ai/core/provider"
 import { it, model, provider } from "./provider-helper"
 
 describe("AnthropicPlugin", () => {

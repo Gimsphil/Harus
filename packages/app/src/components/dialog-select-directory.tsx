@@ -1,20 +1,109 @@
-import { useDialog } from "@awakened-ai/ui/context/dialog"
-import { Dialog } from "@awakened-ai/ui/dialog"
-import { FileIcon } from "@awakened-ai/ui/file-icon"
-import { List } from "@awakened-ai/ui/list"
-import type { ListRef } from "@awakened-ai/ui/list"
-import { getDirectory, getFilename } from "@awakened-ai/core/util/path"
+import { useDialog } from "@harus-ai/ui/context/dialog"
+import { Dialog } from "@harus-ai/ui/dialog"
+import { FileIcon } from "@harus-ai/ui/file-icon"
+import { List } from "@harus-ai/ui/list"
+import type { ListRef } from "@harus-ai/ui/list"
+import { getDirectory, getFilename } from "@harus-ai/core/util/path"
 import fuzzysort from "fuzzysort"
-import { createMemo, createResource, createSignal } from "solid-js"
+import { createMemo, createResource, createSignal, For, Show } from "solid-js"
 import { useGlobalSDK } from "@/context/global-sdk"
 import { useGlobalSync } from "@/context/global-sync"
 import { useLayout } from "@/context/layout"
 import { useLanguage } from "@/context/language"
+import { Icon } from "@harus-ai/ui/icon"
+import { Button } from "@harus-ai/ui/button"
 
 interface DialogSelectDirectoryProps {
   title?: string
   multiple?: boolean
   onSelect: (result: string | string[] | null) => void
+}
+
+interface FolderTreeNodeProps {
+  name: string
+  absolute: string
+  level: number
+  selectedPath: string
+  onSelect: (path: string) => void
+  sdk: any
+}
+
+function FolderTreeNode(props: FolderTreeNodeProps) {
+  const [expanded, setExpanded] = createSignal(false)
+  const [children, setChildren] = createSignal<Array<{ name: string; absolute: string }>>([])
+  const [loading, setLoading] = createSignal(false)
+
+  createResource(
+    () => (expanded() ? props.absolute : undefined),
+    async (dirPath) => {
+      setLoading(true)
+      try {
+        const res = await props.sdk.client.file.list({ directory: dirPath, path: "" })
+        const dirs = (res.data ?? [])
+          .filter((n: any) => n.type === "directory")
+          .map((n: any) => ({ name: n.name, absolute: n.absolute.replaceAll("\\", "/") }))
+        dirs.sort((a: any, b: any) => a.name.localeCompare(b.name))
+        setChildren(dirs)
+      } catch (e) {
+        console.error("Failed to load directories for tree node:", e)
+      } finally {
+        setLoading(false)
+      }
+      return null
+    }
+  )
+
+  const hasExpandedClass = () => expanded() ? "rotate-90" : ""
+
+  return (
+    <div class="flex flex-col select-none">
+      <div
+        class="flex items-center gap-x-2 py-1.5 px-2 rounded-md hover:bg-v2-overlay-simple-overlay-hover transition cursor-pointer text-14-medium"
+        classList={{
+          "bg-v2-overlay-simple-overlay-active text-text-strong font-semibold": props.selectedPath === props.absolute,
+          "text-text-muted": props.selectedPath !== props.absolute
+        }}
+        onClick={(e) => {
+          e.stopPropagation()
+          props.onSelect(props.absolute)
+        }}
+        style={{ "padding-left": `${props.level * 16 + 8}px` }}
+      >
+        <button
+          type="button"
+          class={`size-4 flex items-center justify-center text-text-weak hover:text-text-strong transition transform duration-150 ${hasExpandedClass()}`}
+          onClick={(e) => {
+            e.stopPropagation()
+            setExpanded(!expanded())
+          }}
+        >
+          <Icon name="chevron-right" class="size-3" />
+        </button>
+        <Icon name="folder" class="size-4 shrink-0 text-v2-icon-icon-muted" />
+        <span class="truncate">{props.name}</span>
+        <Show when={loading()}>
+          <span class="text-xs text-text-weak ml-1">...</span>
+        </Show>
+      </div>
+
+      <Show when={expanded() && children().length > 0}>
+        <div class="flex flex-col">
+          <For each={children()}>
+            {(child) => (
+              <FolderTreeNode
+                name={child.name}
+                absolute={child.absolute}
+                level={props.level + 1}
+                selectedPath={props.selectedPath}
+                onSelect={props.onSelect}
+                sdk={props.sdk}
+              />
+            )}
+          </For>
+        </div>
+      </Show>
+    </div>
+  )
 }
 
 type Row = {
@@ -316,6 +405,31 @@ export function DialogSelectDirectory(props: DialogSelectDirectoryProps) {
     return uniqueRows([...recentProjects(), ...directoryRows])
   }
 
+  const [activeTab, setActiveTab] = createSignal<"search" | "tree">("tree")
+  const [selectedPath, setSelectedPath] = createSignal(start() || home())
+
+  const roots = createMemo(() => {
+    const list = []
+    const homeDir = home()
+    const startDir = start()
+    if (homeDir) list.push({ name: "Home (User)", absolute: homeDir.replaceAll("\\", "/") })
+    if (startDir && startDir !== homeDir) list.push({ name: "Start (Project)", absolute: startDir.replaceAll("\\", "/") })
+    
+    if (homeDir.match(/^[A-Za-z]:/)) {
+      list.push({ name: "Local Disk (C:)", absolute: "C:/" })
+      list.push({ name: "Local Disk (D:)", absolute: "D:/" })
+    } else {
+      list.push({ name: "Root (/) ", absolute: "/" })
+    }
+    const seen = new Set<string>()
+    return list.filter(r => {
+      const normalized = r.absolute.replaceAll("\\", "/")
+      if (seen.has(normalized)) return false
+      seen.add(normalized)
+      return true
+    })
+  })
+
   function resolve(absolute: string) {
     props.onSelect(props.multiple ? [absolute] : absolute)
     dialog.close()
@@ -323,70 +437,136 @@ export function DialogSelectDirectory(props: DialogSelectDirectoryProps) {
 
   return (
     <Dialog title={props.title ?? language.t("command.project.open")}>
-      <List
-        search={{ placeholder: language.t("dialog.directory.search.placeholder"), autofocus: true }}
-        emptyMessage={language.t("dialog.directory.empty")}
-        loadingMessage={language.t("common.loading")}
-        items={items}
-        key={(x) => x.absolute}
-        filterKeys={["search"]}
-        groupBy={(item) => item.group}
-        sortGroupsBy={(a, b) => {
-          if (a.category === b.category) return 0
-          return a.category === "recent" ? -1 : 1
-        }}
-        groupHeader={(group) =>
-          group.category === "recent" ? language.t("home.recentProjects") : language.t("command.project.open")
-        }
-        ref={(r) => (list = r)}
-        onFilter={(value) => setFilter(cleanInput(value))}
-        onKeyEvent={(e, item) => {
-          if (e.key !== "Tab") return
-          if (e.shiftKey) return
-          if (!item) return
+      <div class="flex items-center gap-x-2 border-b border-border-base pb-3 mb-3 shrink-0">
+        <button
+          type="button"
+          class="px-4 py-1.5 rounded-lg text-14-medium transition"
+          classList={{
+            "bg-v2-background-bg-deep border border-border-base text-text-strong font-semibold shadow-sm": activeTab() === "tree",
+            "text-text-weak hover:text-text-strong": activeTab() !== "tree"
+          }}
+          onClick={() => setActiveTab("tree")}
+        >
+          {language.t("dialog.directory.tab.tree") || "폴더 트리 탐색"}
+        </button>
+        <button
+          type="button"
+          class="px-4 py-1.5 rounded-lg text-14-medium transition"
+          classList={{
+            "bg-v2-background-bg-deep border border-border-base text-text-strong font-semibold shadow-sm": activeTab() === "search",
+            "text-text-weak hover:text-text-strong": activeTab() !== "search"
+          }}
+          onClick={() => setActiveTab("search")}
+        >
+          {language.t("dialog.directory.tab.search") || "검색 및 직접 입력"}
+        </button>
+      </div>
 
-          e.preventDefault()
-          e.stopPropagation()
+      <Show when={activeTab() === "tree"}>
+        <div class="flex flex-col gap-y-3 h-[420px] min-h-0">
+          <div class="flex-1 overflow-y-auto border border-border-base rounded-lg bg-v2-background-bg-deep no-scrollbar p-2 flex flex-col gap-y-0.5">
+            <For each={roots()}>
+              {(root) => (
+                <FolderTreeNode
+                  name={root.name}
+                  absolute={root.absolute}
+                  level={0}
+                  selectedPath={selectedPath()}
+                  onSelect={setSelectedPath}
+                  sdk={sdk}
+                />
+              )}
+            </For>
+          </div>
+          
+          <div class="flex flex-col gap-y-2 shrink-0">
+            <div class="flex items-center gap-x-2 bg-background-base border border-border-base p-2 rounded-lg">
+              <span class="text-12-medium text-text-weak whitespace-nowrap">선택된 경로:</span>
+              <input
+                type="text"
+                class="flex-1 bg-transparent border-0 text-14-regular text-text-strong focus:outline-none"
+                value={selectedPath()}
+                onInput={(e) => setSelectedPath(e.currentTarget.value)}
+              />
+            </div>
+            <div class="flex justify-end gap-x-2">
+              <Button size="large" variant="neutral" onClick={() => dialog.close()}>
+                {language.t("common.cancel") || "취소"}
+              </Button>
+              <Button size="large" onClick={() => resolve(selectedPath())} disabled={!selectedPath()}>
+                {language.t("common.select") || "선택 완료"}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </Show>
 
-          const value = displayPath(item.absolute, filter(), home())
-          list?.setFilter(value.endsWith("/") ? value : value + "/")
-        }}
-        onSelect={(path) => {
-          if (!path) return
-          resolve(path.absolute)
-        }}
-      >
-        {(item) => {
-          const path = displayPath(item.absolute, filter(), home())
-          if (path === "~") {
+      <Show when={activeTab() === "search"}>
+        <List
+          search={{ placeholder: language.t("dialog.directory.search.placeholder"), autofocus: true }}
+          emptyMessage={language.t("dialog.directory.empty")}
+          loadingMessage={language.t("common.loading")}
+          items={items}
+          key={(x) => x.absolute}
+          filterKeys={["search"]}
+          groupBy={(item) => item.group}
+          sortGroupsBy={(a, b) => {
+            if (a.category === b.category) return 0
+            return a.category === "recent" ? -1 : 1
+          }}
+          groupHeader={(group) =>
+            group.category === "recent" ? language.t("home.recentProjects") : language.t("command.project.open")
+          }
+          ref={(r) => (list = r)}
+          onFilter={(value) => setFilter(cleanInput(value))}
+          onKeyEvent={(e, item) => {
+            if (e.key !== "Tab") return
+            if (e.shiftKey) return
+            if (!item) return
+
+            e.preventDefault()
+            e.stopPropagation()
+
+            const value = displayPath(item.absolute, filter(), home())
+            list?.setFilter(value.endsWith("/") ? value : value + "/")
+          }}
+          onSelect={(path) => {
+            if (!path) return
+            resolve(path.absolute)
+          }}
+        >
+          {(item) => {
+            const path = displayPath(item.absolute, filter(), home())
+            if (path === "~") {
+              return (
+                <div class="w-full flex items-center justify-between rounded-md">
+                  <div class="flex items-center gap-x-3 grow min-w-0">
+                    <FileIcon node={{ path: item.absolute, type: "directory" }} class="shrink-0 size-4" />
+                    <div class="flex items-center text-14-regular min-w-0">
+                      <span class="text-text-strong whitespace-nowrap">~</span>
+                      <span class="text-text-weak whitespace-nowrap">/</span>
+                    </div>
+                  </div>
+                </div>
+              )
+            }
             return (
               <div class="w-full flex items-center justify-between rounded-md">
                 <div class="flex items-center gap-x-3 grow min-w-0">
                   <FileIcon node={{ path: item.absolute, type: "directory" }} class="shrink-0 size-4" />
                   <div class="flex items-center text-14-regular min-w-0">
-                    <span class="text-text-strong whitespace-nowrap">~</span>
+                    <span class="text-text-weak whitespace-nowrap overflow-hidden overflow-ellipsis truncate min-w-0">
+                      {getDirectory(path)}
+                    </span>
+                    <span class="text-text-strong whitespace-nowrap">{getFilename(path)}</span>
                     <span class="text-text-weak whitespace-nowrap">/</span>
                   </div>
                 </div>
               </div>
             )
-          }
-          return (
-            <div class="w-full flex items-center justify-between rounded-md">
-              <div class="flex items-center gap-x-3 grow min-w-0">
-                <FileIcon node={{ path: item.absolute, type: "directory" }} class="shrink-0 size-4" />
-                <div class="flex items-center text-14-regular min-w-0">
-                  <span class="text-text-weak whitespace-nowrap overflow-hidden overflow-ellipsis truncate min-w-0">
-                    {getDirectory(path)}
-                  </span>
-                  <span class="text-text-strong whitespace-nowrap">{getFilename(path)}</span>
-                  <span class="text-text-weak whitespace-nowrap">/</span>
-                </div>
-              </div>
-            </div>
-          )
-        }}
-      </List>
+          }}
+        </List>
+      </Show>
     </Dialog>
   )
 }

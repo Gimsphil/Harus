@@ -2,19 +2,19 @@ import { Popover as Kobalte } from "@kobalte/core/popover"
 import { Component, ComponentProps, createMemo, JSX, Show, ValidComponent } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLocal } from "@/context/local"
-import { useDialog } from "@awakened-ai/ui/context/dialog"
+import { useDialog } from "@harus-ai/ui/context/dialog"
 import { popularProviders } from "@/hooks/use-providers"
-import { Button } from "@awakened-ai/ui/button"
-import { IconButton } from "@awakened-ai/ui/icon-button"
-import { Tag } from "@awakened-ai/ui/tag"
-import { Dialog } from "@awakened-ai/ui/dialog"
-import { List } from "@awakened-ai/ui/list"
-import { Tooltip } from "@awakened-ai/ui/tooltip"
+import { Button } from "@harus-ai/ui/button"
+import { IconButton } from "@harus-ai/ui/icon-button"
+import { Tag } from "@harus-ai/ui/tag"
+import { Dialog } from "@harus-ai/ui/dialog"
+import { List } from "@harus-ai/ui/list"
+import { Tooltip } from "@harus-ai/ui/tooltip"
 import { ModelTooltip } from "./model-tooltip"
 import { useLanguage } from "@/context/language"
 
 const isFree = (provider: string, cost: { input: number } | undefined) =>
-  provider === "awakened" && (!cost || cost.input === 0)
+  provider === "harus" && (!cost || cost.input === 0)
 
 type ModelState = ReturnType<typeof useLocal>["model"]
 

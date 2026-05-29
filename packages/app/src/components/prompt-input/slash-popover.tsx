@@ -1,7 +1,7 @@
 import { Component, For, Match, Show, Switch } from "solid-js"
-import { FileIcon } from "@awakened-ai/ui/file-icon"
-import { Icon } from "@awakened-ai/ui/icon"
-import { getDirectory, getFilename } from "@awakened-ai/core/util/path"
+import { FileIcon } from "@harus-ai/ui/file-icon"
+import { Icon } from "@harus-ai/ui/icon"
+import { getDirectory, getFilename } from "@harus-ai/core/util/path"
 
 export type AtOption =
   | { type: "agent"; name: string; display: string }

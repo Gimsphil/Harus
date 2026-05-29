@@ -1,4 +1,4 @@
-import { Tooltip } from "@awakened-ai/ui/tooltip"
+import { Tooltip } from "@harus-ai/ui/tooltip"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
 import {
   children,

@@ -11,7 +11,7 @@ export const VercelPlugin = PluginV2.define({
           if (item.provider.endpoint.package !== "@ai-sdk/vercel") continue
           evt.provider.update(item.provider.id, (provider) => {
             provider.options.headers["http-referer"] = "https://awakened.ai/"
-            provider.options.headers["x-title"] = "awakened"
+            provider.options.headers["x-title"] = "harus"
           })
         }
       }),

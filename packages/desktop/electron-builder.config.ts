@@ -21,13 +21,13 @@ async function signWindows(configuration: { path: string }) {
 }
 
 const channel = (() => {
-  const raw = process.env.AWAKENED_CHANNEL
+  const raw = process.env.HARUS_CHANNEL
   if (raw === "dev" || raw === "beta" || raw === "prod") return raw
   return "dev"
 })()
 
 const getBase = (): Configuration => ({
-  artifactName: "awakened-desktop-${os}-${arch}.${ext}",
+  artifactName: "harus-desktop-${os}-${arch}.${ext}",
   directories: {
     output: "dist",
     buildResources: "resources",
@@ -54,8 +54,8 @@ const getBase = (): Configuration => ({
     sign: true,
   },
   protocols: {
-    name: "Awakened",
-    schemes: ["awakened"],
+    name: "Harus",
+    schemes: ["harus"],
   },
   win: {
     icon: `resources/icons/icon.ico`,
@@ -85,29 +85,29 @@ function getConfig() {
     case "dev": {
       return {
         ...base,
-        appId: "ai.awakened.desktop.dev",
-        productName: "Awakened Dev",
-        rpm: { packageName: "awakened-dev" },
+        appId: "ai.harus.desktop.dev",
+        productName: "Harus Dev",
+        rpm: { packageName: "harus-dev" },
       }
     }
     case "beta": {
       return {
         ...base,
-        appId: "ai.awakened.desktop.beta",
-        productName: "Awakened Beta",
-        protocols: { name: "Awakened Beta", schemes: ["awakened"] },
-        publish: { provider: "github", owner: "anomalyco", repo: "awakened-beta", channel: "latest" },
-        rpm: { packageName: "awakened-beta" },
+        appId: "ai.harus.desktop.beta",
+        productName: "Harus Beta",
+        protocols: { name: "Harus Beta", schemes: ["harus"] },
+        publish: { provider: "github", owner: "anomalyco", repo: "harus-beta", channel: "latest" },
+        rpm: { packageName: "harus-beta" },
       }
     }
     case "prod": {
       return {
         ...base,
-        appId: "ai.awakened.desktop",
-        productName: "Awakened",
-        protocols: { name: "Awakened", schemes: ["awakened"] },
-        publish: { provider: "github", owner: "anomalyco", repo: "awakened", channel: "latest" },
-        rpm: { packageName: "awakened" },
+        appId: "ai.harus.desktop",
+        productName: "Harus",
+        protocols: { name: "Harus", schemes: ["harus"] },
+        publish: { provider: "github", owner: "anomalyco", repo: "harus", channel: "latest" },
+        rpm: { packageName: "harus" },
       }
     }
   }

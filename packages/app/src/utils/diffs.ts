@@ -1,5 +1,5 @@
-import type { SnapshotFileDiff, VcsFileDiff } from "@awakened-ai/sdk/v2"
-import type { Message } from "@awakened-ai/sdk/v2/client"
+import type { SnapshotFileDiff, VcsFileDiff } from "@harus-ai/sdk/v2"
+import type { Message } from "@harus-ai/sdk/v2/client"
 
 type Diff = SnapshotFileDiff | VcsFileDiff
 

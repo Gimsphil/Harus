@@ -40,16 +40,16 @@ import { checkUpdate, checkForUpdates, installUpdate, setupAutoUpdater } from ".
 import { Deferred, Effect, Fiber } from "effect"
 
 const APP_NAMES: Record<string, string> = {
-  dev: "Awakened Dev",
-  beta: "Awakened Beta",
-  prod: "Awakened",
+  dev: "Harus Dev",
+  beta: "Harus Beta",
+  prod: "Harus",
 }
 const APP_IDS: Record<string, string> = {
-  dev: "ai.awakened.desktop.dev",
-  beta: "ai.awakened.desktop.beta",
-  prod: "ai.awakened.desktop",
+  dev: "ai.harus.desktop.dev",
+  beta: "ai.harus.desktop.beta",
+  prod: "ai.harus.desktop",
 }
-const TEST_ONBOARDING = process.env.AWAKENED_TEST_ONBOARDING === "1"
+const TEST_ONBOARDING = process.env.HARUS_TEST_ONBOARDING === "1"
 const jsCallStackFeature = "DocumentPolicyIncludeJSCallStacksInCrashReports"
 
 let logger: ReturnType<typeof initLogging>
@@ -117,25 +117,25 @@ const main = Effect.gen(function* () {
     process.chdir(homedir())
   } catch {}
 
-  process.env.AWAKENED_DISABLE_EMBEDDED_WEB_UI = "true"
+  process.env.HARUS_DISABLE_EMBEDDED_WEB_UI = "true"
 
-  const appId = app.isPackaged ? APP_IDS[CHANNEL] : "ai.awakened.desktop.dev"
+  const appId = app.isPackaged ? APP_IDS[CHANNEL] : "ai.harus.desktop.dev"
   const onboardingTestRoot = ((): string | undefined => {
     if (!TEST_ONBOARDING) return
 
-    const root = join(tmpdir(), `awakened-onboarding-${randomUUID()}`)
+    const root = join(tmpdir(), `harus-onboarding-${randomUUID()}`)
     rmSync(root, { recursive: true, force: true })
     ;["data", "config", "cache", "state", "desktop", "session"].forEach((dir) =>
       mkdirSync(join(root, dir), { recursive: true }),
     )
-    process.env.AWAKENED_DB = ":memory:"
+    process.env.HARUS_DB = ":memory:"
     process.env.XDG_DATA_HOME = join(root, "data")
     process.env.XDG_CONFIG_HOME = join(root, "config")
     process.env.XDG_CACHE_HOME = join(root, "cache")
     process.env.XDG_STATE_HOME = join(root, "state")
     return root
   })()
-  app.setName(app.isPackaged ? APP_NAMES[CHANNEL] : "Awakened Dev")
+  app.setName(app.isPackaged ? APP_NAMES[CHANNEL] : "Harus Dev")
   app.setAppUserModelId(appId)
   app.setPath(
     "userData",
@@ -172,7 +172,7 @@ const main = Effect.gen(function* () {
   preferAppEnv(app.getPath("userData"))
 
   app.on("second-instance", (_event: Event, argv: string[]) => {
-    const urls = argv.filter((arg: string) => arg.startsWith("awakened://"))
+    const urls = argv.filter((arg: string) => arg.startsWith("harus://"))
     if (urls.length) {
       logger.log("deep link received via second-instance", { urls })
       emitDeepLinks(urls)
@@ -263,7 +263,7 @@ const main = Effect.gen(function* () {
   yield* Effect.promise(() => app.whenReady())
 
   if (!TEST_ONBOARDING) migrate()
-  app.setAsDefaultProtocolClient("awakened")
+  app.setAsDefaultProtocolClient("harus")
   registerRendererProtocol()
   setDockIcon()
   setupAutoUpdater()
@@ -276,16 +276,16 @@ const main = Effect.gen(function* () {
   )
 
   const needsMigration = ((): boolean => {
-    if (process.env.AWAKENED_DB === ":memory:") return false
+    if (process.env.HARUS_DB === ":memory:") return false
 
     const xdg = process.env.XDG_DATA_HOME
     const base = xdg && xdg.length > 0 ? xdg : join(homedir(), ".local", "share")
-    return !existsSync(join(base, "awakened", "awakened.db"))
+    return !existsSync(join(base, "harus", "harus.db"))
   })()
   let overlay: BrowserWindow | null = null
 
   const port = yield* Effect.gen(function* () {
-    const fromEnv = process.env.AWAKENED_PORT
+    const fromEnv = process.env.HARUS_PORT
     if (fromEnv) {
       const parsed = Number.parseInt(fromEnv, 10)
       if (!Number.isNaN(parsed)) return parsed
@@ -337,7 +337,7 @@ const main = Effect.gen(function* () {
     server = listener
     yield* Deferred.succeed(serverReady, {
       url,
-      username: "awakened",
+      username: "harus",
       password,
     })
 

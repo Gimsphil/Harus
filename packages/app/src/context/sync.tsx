@@ -1,7 +1,7 @@
-import { Binary } from "@awakened-ai/core/util/binary"
+import { Binary } from "@harus-ai/core/util/binary"
 import { useGlobalSync } from "./global-sync"
 import { useSDK } from "./sdk"
-import type { Message, Part } from "@awakened-ai/sdk/v2/client"
+import type { Message, Part } from "@harus-ai/sdk/v2/client"
 
 const SKIP_PARTS = new Set(["patch", "step-start", "step-finish"])
 

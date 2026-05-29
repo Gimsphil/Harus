@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@awakened-ai/plugin",
+  "name": "@harus-ai/plugin",
   "version": "1.0.0",
   "type": "module",
   "license": "MIT",
@@ -17,7 +17,7 @@
     "dist"
   ],
   "dependencies": {
-    "@awakened-ai/sdk": "workspace:*",
+    "@harus-ai/sdk": "workspace:*",
     "effect": "catalog:",
     "zod": "catalog:"
   },

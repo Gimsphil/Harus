@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# awakened Korean IME Fix Installer
-# https://github.com/anomalyco/awakened/issues/14371
+# harus Korean IME Fix Installer
+# https://github.com/anomalyco/harus/issues/14371
 #
-# Patches awakened to prevent Korean (and other CJK) IME last character
+# Patches harus to prevent Korean (and other CJK) IME last character
 # truncation when pressing Enter in Kitty and other terminals.
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/claudianus/awakened/fix-zhipuai-coding-plan-thinking/patches/install-korean-ime-fix.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/claudianus/harus/fix-zhipuai-coding-plan-thinking/patches/install-korean-ime-fix.sh | bash
 #   # or from a cloned repo:
 #   ./patches/install-korean-ime-fix.sh
 
@@ -18,9 +18,9 @@ ORANGE='\033[38;5;214m'
 MUTED='\033[0;2m'
 NC='\033[0m'
 
-AWAKENED_DIR="${AWAKENED_DIR:-$HOME/.awakened}"
-AWAKENED_SRC="${AWAKENED_SRC:-$HOME/.awakened-src}"
-FORK_REPO="${FORK_REPO:-https://github.com/claudianus/awakened.git}"
+HARUS_DIR="${HARUS_DIR:-$HOME/.harus}"
+HARUS_SRC="${HARUS_SRC:-$HOME/.harus-src}"
+FORK_REPO="${FORK_REPO:-https://github.com/claudianus/harus.git}"
 FORK_BRANCH="${FORK_BRANCH:-fix-zhipuai-coding-plan-thinking}"
 
 info()  { echo -e "${MUTED}$*${NC}"; }
@@ -39,18 +39,18 @@ need git
 need bun
 
 # ── 1. Clone or update fork ────────────────────────────────────────────
-if [ -d "$AWAKENED_SRC/.git" ]; then
-  info "Updating existing source at $AWAKENED_SRC ..."
-  git -C "$AWAKENED_SRC" fetch origin "$FORK_BRANCH"
-  git -C "$AWAKENED_SRC" checkout "$FORK_BRANCH"
-  git -C "$AWAKENED_SRC" reset --hard "origin/$FORK_BRANCH"
+if [ -d "$HARUS_SRC/.git" ]; then
+  info "Updating existing source at $HARUS_SRC ..."
+  git -C "$HARUS_SRC" fetch origin "$FORK_BRANCH"
+  git -C "$HARUS_SRC" checkout "$FORK_BRANCH"
+  git -C "$HARUS_SRC" reset --hard "origin/$FORK_BRANCH"
 else
-  info "Cloning fork (shallow) to $AWAKENED_SRC ..."
-  git clone --depth 1 --branch "$FORK_BRANCH" "$FORK_REPO" "$AWAKENED_SRC"
+  info "Cloning fork (shallow) to $HARUS_SRC ..."
+  git clone --depth 1 --branch "$FORK_BRANCH" "$FORK_REPO" "$HARUS_SRC"
 fi
 
 # ── 2. Verify the IME fix is present in source ────────────────────────
-PROMPT_FILE="$AWAKENED_SRC/packages/awakened/src/cli/cmd/tui/component/prompt/index.tsx"
+PROMPT_FILE="$HARUS_SRC/packages/harus/src/cli/cmd/tui/component/prompt/index.tsx"
 if [ ! -f "$PROMPT_FILE" ]; then
   err "Prompt file not found: $PROMPT_FILE"
   exit 1
@@ -72,16 +72,16 @@ fi
 
 # ── 3. Install dependencies ────────────────────────────────────────────
 info "Installing dependencies (this may take a minute) ..."
-cd "$AWAKENED_SRC"
+cd "$HARUS_SRC"
 bun install --frozen-lockfile 2>/dev/null || bun install
 
 # ── 4. Build (current platform only) ──────────────────────────────────
-info "Building awakened for current platform ..."
-cd "$AWAKENED_SRC/packages/awakened"
+info "Building harus for current platform ..."
+cd "$HARUS_SRC/packages/harus"
 bun run build --single
 
 # ── 5. Install binary ──────────────────────────────────────────────────
-mkdir -p "$AWAKENED_DIR/bin"
+mkdir -p "$HARUS_DIR/bin"
 
 PLATFORM=$(uname -s | tr '[:upper:]' '[:lower:]')
 ARCH=$(uname -m)
@@ -90,23 +90,23 @@ ARCH=$(uname -m)
 [ "$PLATFORM" = "darwin" ] && true
 [ "$PLATFORM" = "linux" ] && true
 
-BUILT_BINARY="$AWAKENED_SRC/packages/awakened/dist/awakened-${PLATFORM}-${ARCH}/bin/awakened"
+BUILT_BINARY="$HARUS_SRC/packages/harus/dist/harus-${PLATFORM}-${ARCH}/bin/harus"
 
 if [ ! -f "$BUILT_BINARY" ]; then
-  BUILT_BINARY=$(find "$AWAKENED_SRC/packages/awakened/dist" -name "awakened" -type f -executable 2>/dev/null | head -1)
+  BUILT_BINARY=$(find "$HARUS_SRC/packages/harus/dist" -name "harus" -type f -executable 2>/dev/null | head -1)
 fi
 
 if [ -f "$BUILT_BINARY" ]; then
-  if [ -f "$AWAKENED_DIR/bin/awakened" ]; then
-    cp "$AWAKENED_DIR/bin/awakened" "$AWAKENED_DIR/bin/awakened.bak.$(date +%Y%m%d%H%M%S)"
+  if [ -f "$HARUS_DIR/bin/harus" ]; then
+    cp "$HARUS_DIR/bin/harus" "$HARUS_DIR/bin/harus.bak.$(date +%Y%m%d%H%M%S)"
   fi
-  cp "$BUILT_BINARY" "$AWAKENED_DIR/bin/awakened"
-  chmod +x "$AWAKENED_DIR/bin/awakened"
-  ok "Installed to $AWAKENED_DIR/bin/awakened"
+  cp "$BUILT_BINARY" "$HARUS_DIR/bin/harus"
+  chmod +x "$HARUS_DIR/bin/harus"
+  ok "Installed to $HARUS_DIR/bin/harus"
 else
   err "Build failed - binary not found in dist/"
   info "Try running manually:"
-  echo "  cd $AWAKENED_SRC/packages/awakened && bun run build --single"
+  echo "  cd $HARUS_SRC/packages/harus && bun run build --single"
   exit 1
 fi
 

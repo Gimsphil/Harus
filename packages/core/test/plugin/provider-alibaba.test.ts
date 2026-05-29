@@ -1,9 +1,9 @@
 import { describe, expect } from "bun:test"
 import { createAlibaba } from "@ai-sdk/alibaba"
 import { Effect } from "effect"
-import { ModelV2 } from "@awakened-ai/core/model"
-import { PluginV2 } from "@awakened-ai/core/plugin"
-import { AlibabaPlugin } from "@awakened-ai/core/plugin/provider/alibaba"
+import { ModelV2 } from "@harus-ai/core/model"
+import { PluginV2 } from "@harus-ai/core/plugin"
+import { AlibabaPlugin } from "@harus-ai/core/plugin/provider/alibaba"
 import { it, model } from "./provider-helper"
 
 describe("AlibabaPlugin", () => {

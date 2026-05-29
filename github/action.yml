@@ -1,5 +1,5 @@
-name: "awakened GitHub Action"
-description: "Run awakened in GitHub Actions workflows"
+name: "harus GitHub Action"
+description: "Run harus in GitHub Actions workflows"
 branding:
   icon: "code"
   color: "orange"
@@ -14,7 +14,7 @@ inputs:
     required: false
 
   share:
-    description: "Share the awakened session (defaults to true for public repos)"
+    description: "Share the harus session (defaults to true for public repos)"
     required: false
 
   prompt:
@@ -22,12 +22,12 @@ inputs:
     required: false
 
   use_github_token:
-    description: "Use GITHUB_TOKEN directly instead of Awakened App token exchange. When true, skips OIDC and uses the GITHUB_TOKEN env var."
+    description: "Use GITHUB_TOKEN directly instead of Harus App token exchange. When true, skips OIDC and uses the GITHUB_TOKEN env var."
     required: false
     default: "false"
 
   mentions:
-    description: "Comma-separated list of trigger phrases (case-insensitive). Defaults to '/awakened,/oc'"
+    description: "Comma-separated list of trigger phrases (case-insensitive). Defaults to '/harus,/oc'"
     required: false
 
   variant:
@@ -41,33 +41,33 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - name: Get awakened version
+    - name: Get harus version
       id: version
       shell: bash
       run: |
-        VERSION=$(curl -sf https://api.github.com/repos/anomalyco/awakened/releases/latest | grep -o '"tag_name": *"[^"]*"' | cut -d'"' -f4)
+        VERSION=$(curl -sf https://api.github.com/repos/anomalyco/harus/releases/latest | grep -o '"tag_name": *"[^"]*"' | cut -d'"' -f4)
         echo "version=${VERSION:-latest}" >> $GITHUB_OUTPUT
 
-    - name: Cache awakened
+    - name: Cache harus
       id: cache
       uses: actions/cache@v4
       with:
-        path: ~/.awakened/bin
-        key: awakened-${{ runner.os }}-${{ runner.arch }}-${{ steps.version.outputs.version }}
+        path: ~/.harus/bin
+        key: harus-${{ runner.os }}-${{ runner.arch }}-${{ steps.version.outputs.version }}
 
-    - name: Install awakened
+    - name: Install harus
       if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
       run: curl -fsSL https://awakened.ai/install | bash
 
-    - name: Add awakened to PATH
+    - name: Add harus to PATH
       shell: bash
-      run: echo "$HOME/.awakened/bin" >> $GITHUB_PATH
+      run: echo "$HOME/.harus/bin" >> $GITHUB_PATH
 
-    - name: Run awakened
+    - name: Run harus
       shell: bash
-      id: run_awakened
-      run: awakened github run
+      id: run_harus
+      run: harus github run
       env:
         MODEL: ${{ inputs.model }}
         AGENT: ${{ inputs.agent }}

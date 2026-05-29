@@ -12,7 +12,7 @@ export const KiloPlugin = PluginV2.define({
           if (item.provider.endpoint.url !== "https://api.kilo.ai/api/gateway") continue
           evt.provider.update(item.provider.id, (provider) => {
             provider.options.headers["HTTP-Referer"] = "https://awakened.ai/"
-            provider.options.headers["X-Title"] = "awakened"
+            provider.options.headers["X-Title"] = "harus"
           })
         }
       }),

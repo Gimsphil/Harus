@@ -2,9 +2,9 @@ export * from "./gen/types.gen.js"
 
 import { createClient } from "./gen/client/client.gen.js"
 import { type Config } from "./gen/client/types.gen.js"
-import { AwakenedClient } from "./gen/sdk.gen.js"
+import { HarusClient } from "./gen/sdk.gen.js"
 import { wrapClientError } from "../error-interceptor.js"
-export { type Config as AwakenedClientConfig, AwakenedClient }
+export { type Config as HarusClientConfig, HarusClient }
 
 function pick(value: string | null, fallback?: string, encode?: (value: string) => string) {
   if (!value) return
@@ -21,8 +21,8 @@ function rewrite(request: Request, values: { directory?: string; workspace?: str
   let changed = false
 
   for (const [name, key] of [
-    ["x-awakened-directory", "directory"],
-    ["x-awakened-workspace", "workspace"],
+    ["x-harus-directory", "directory"],
+    ["x-harus-workspace", "workspace"],
   ] as const) {
     const value = pick(
       request.headers.get(name),
@@ -39,12 +39,12 @@ function rewrite(request: Request, values: { directory?: string; workspace?: str
   if (!changed) return request
 
   const next = new Request(url, request)
-  next.headers.delete("x-awakened-directory")
-  next.headers.delete("x-awakened-workspace")
+  next.headers.delete("x-harus-directory")
+  next.headers.delete("x-harus-workspace")
   return next
 }
 
-export function createAwakenedClient(config?: Config & { directory?: string; experimental_workspaceID?: string }) {
+export function createHarusClient(config?: Config & { directory?: string; experimental_workspaceID?: string }) {
   if (!config?.fetch) {
     const customFetch: any = (req: any) => {
       // @ts-ignore
@@ -60,14 +60,14 @@ export function createAwakenedClient(config?: Config & { directory?: string; exp
   if (config?.directory) {
     config.headers = {
       ...config.headers,
-      "x-awakened-directory": encodeURIComponent(config.directory),
+      "x-harus-directory": encodeURIComponent(config.directory),
     }
   }
 
   if (config?.experimental_workspaceID) {
     config.headers = {
       ...config.headers,
-      "x-awakened-workspace": config.experimental_workspaceID,
+      "x-harus-workspace": config.experimental_workspaceID,
     }
   }
 
@@ -81,10 +81,10 @@ export function createAwakenedClient(config?: Config & { directory?: string; exp
   client.interceptors.response.use((response) => {
     const contentType = response.headers.get("content-type")
     if (contentType === "text/html")
-      throw new Error("Request is not supported by this version of Awakened Server (Server responded with text/html)")
+      throw new Error("Request is not supported by this version of Harus Server (Server responded with text/html)")
 
     return response
   })
   client.interceptors.error.use(wrapClientError)
-  return new AwakenedClient({ client })
+  return new HarusClient({ client })
 }

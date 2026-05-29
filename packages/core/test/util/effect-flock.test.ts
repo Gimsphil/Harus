@@ -5,10 +5,10 @@ import path from "path"
 import os from "os"
 import { Cause, Effect, Exit, Layer } from "effect"
 import { testEffect } from "../lib/effect"
-import { AppFileSystem } from "@awakened-ai/core/filesystem"
-import { EffectFlock } from "@awakened-ai/core/util/effect-flock"
-import { Global } from "@awakened-ai/core/global"
-import { Hash } from "@awakened-ai/core/util/hash"
+import { AppFileSystem } from "@harus-ai/core/filesystem"
+import { EffectFlock } from "@harus-ai/core/util/effect-flock"
+import { Global } from "@harus-ai/core/global"
+import { Hash } from "@harus-ai/core/util/hash"
 
 function lock(dir: string, key: string) {
   return path.join(dir, Hash.fast(key) + ".lock")

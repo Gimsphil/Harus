@@ -119,11 +119,19 @@ export const GitlawbPlugin = PluginV2.define({
               package: "@ai-sdk/openai-compatible",
               url: baseURL,
             }
-            if (envName) provider.enabled = { via: "env", name: envName }
+            if (envName) {
+              provider.enabled = { via: "env", name: envName }
+            } else {
+              provider.enabled = { via: "custom", data: {} }
+            }
           })
-        } else if (envName) {
+        } else if (!existing.provider.enabled) {
           evt.provider.update(providerID, (provider) => {
-            provider.enabled = { via: "env", name: envName }
+            if (envName) {
+              provider.enabled = { via: "env", name: envName }
+            } else {
+              provider.enabled = { via: "custom", data: {} }
+            }
           })
         }
 

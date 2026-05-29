@@ -20,23 +20,23 @@ beforeEach(() => {
 
 describe("theme preload", () => {
   test("migrates legacy aw-1 to aw-2 before mount", () => {
-    localStorage.setItem("awakened-theme-id", "aw-1")
-    localStorage.setItem("awakened-theme-css-light", "--background-base:#fff;")
-    localStorage.setItem("awakened-theme-css-dark", "--background-base:#000;")
+    localStorage.setItem("harus-theme-id", "aw-1")
+    localStorage.setItem("harus-theme-css-light", "--background-base:#fff;")
+    localStorage.setItem("harus-theme-css-dark", "--background-base:#000;")
 
     run()
 
     expect(document.documentElement.dataset.theme).toBe("aw-2")
     expect(document.documentElement.dataset.colorScheme).toBe("light")
-    expect(localStorage.getItem("awakened-theme-id")).toBe("aw-2")
-    expect(localStorage.getItem("awakened-theme-css-light")).toBeNull()
-    expect(localStorage.getItem("awakened-theme-css-dark")).toBeNull()
+    expect(localStorage.getItem("harus-theme-id")).toBe("aw-2")
+    expect(localStorage.getItem("harus-theme-css-light")).toBeNull()
+    expect(localStorage.getItem("harus-theme-css-dark")).toBeNull()
     expect(document.getElementById("aw-theme-preload")).toBeNull()
   })
 
   test("keeps cached css for non-default themes", () => {
-    localStorage.setItem("awakened-theme-id", "nightowl")
-    localStorage.setItem("awakened-theme-css-light", "--background-base:#fff;")
+    localStorage.setItem("harus-theme-id", "nightowl")
+    localStorage.setItem("harus-theme-css-light", "--background-base:#fff;")
 
     run()
 

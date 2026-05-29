@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@awakened-ai/sdk",
+  "name": "@harus-ai/sdk",
   "version": "1.0.0",
   "type": "module",
   "license": "MIT",

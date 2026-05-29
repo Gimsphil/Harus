@@ -1,14 +1,14 @@
 import { sentryVitePlugin } from "@sentry/vite-plugin"
 import { defineConfig } from "electron-vite"
-import appPlugin from "@awakened-ai/app/vite"
+import appPlugin from "@harus-ai/app/vite"
 import * as fs from "node:fs/promises"
 
-const AWAKENED_SERVER_DIST = "../awakened/dist/node"
+const HARUS_SERVER_DIST = "../harus/dist/node"
 
 const channel = (() => {
-  const raw = process.env.AWAKENED_CHANNEL
+  const raw = process.env.HARUS_CHANNEL
   if (raw === "dev" || raw === "beta" || raw === "prod") return raw
-  if (process.env.AWAKENED_CHANNEL === "latest") return "prod"
+  if (process.env.HARUS_CHANNEL === "latest") return "prod"
   return "dev"
 })()
 
@@ -34,7 +34,7 @@ const sentry =
 export default defineConfig({
   main: {
     define: {
-      "import.meta.env.AWAKENED_CHANNEL": JSON.stringify(channel),
+      "import.meta.env.HARUS_CHANNEL": JSON.stringify(channel),
     },
     build: {
       rollupOptions: {
@@ -44,25 +44,25 @@ export default defineConfig({
     },
     plugins: [
       {
-        name: "awakened:node-pty-narrower",
+        name: "harus:node-pty-narrower",
         enforce: "pre",
         resolveId(s) {
           if (s === "@lydell/node-pty") return nodePtyPkg
         },
       },
       {
-        name: "awakened:virtual-server-module",
+        name: "harus:virtual-server-module",
         enforce: "pre",
         resolveId(id) {
-          if (id === "virtual:awakened-server") return this.resolve(`${AWAKENED_SERVER_DIST}/node.js`)
+          if (id === "virtual:harus-server") return this.resolve(`${HARUS_SERVER_DIST}/node.js`)
         },
       },
       {
-        name: "awakened:copy-server-assets",
+        name: "harus:copy-server-assets",
         async writeBundle() {
-          for (const l of await fs.readdir(AWAKENED_SERVER_DIST)) {
+          for (const l of await fs.readdir(HARUS_SERVER_DIST)) {
             if (!l.endsWith(".wasm")) continue
-            await fs.writeFile(`./out/main/chunks/${l}`, await fs.readFile(`${AWAKENED_SERVER_DIST}/${l}`))
+            await fs.writeFile(`./out/main/chunks/${l}`, await fs.readFile(`${HARUS_SERVER_DIST}/${l}`))
           }
         },
       },

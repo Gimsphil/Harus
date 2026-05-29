@@ -1,7 +1,7 @@
-export const deepLinkEvent = "awakened:deep-link"
+export const deepLinkEvent = "harus:deep-link"
 
 const parseUrl = (input: string) => {
-  if (!input.startsWith("awakened://")) return
+  if (!input.startsWith("harus://")) return
   if (typeof URL.canParse === "function" && !URL.canParse(input)) return
   try {
     return new URL(input)
@@ -36,15 +36,15 @@ export const collectOpenProjectDeepLinks = (urls: string[]) =>
 export const collectNewSessionDeepLinks = (urls: string[]) =>
   urls.map(parseNewSessionDeepLink).filter((link): link is { directory: string; prompt?: string } => !!link)
 
-type AwakenedWindow = Window & {
-  __AWAKENED__?: {
+type HarusWindow = Window & {
+  __HARUS__?: {
     deepLinks?: string[]
   }
 }
 
-export const drainPendingDeepLinks = (target: AwakenedWindow) => {
-  const pending = target.__AWAKENED__?.deepLinks ?? []
+export const drainPendingDeepLinks = (target: HarusWindow) => {
+  const pending = target.__HARUS__?.deepLinks ?? []
   if (pending.length === 0) return []
-  if (target.__AWAKENED__) target.__AWAKENED__.deepLinks = []
+  if (target.__HARUS__) target.__HARUS__.deepLinks = []
   return pending
 }

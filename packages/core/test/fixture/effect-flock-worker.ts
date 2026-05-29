@@ -1,9 +1,9 @@
 import fs from "fs/promises"
 import os from "os"
 import { Effect, Layer } from "effect"
-import { AppFileSystem } from "@awakened-ai/core/filesystem"
-import { EffectFlock } from "@awakened-ai/core/util/effect-flock"
-import { Global } from "@awakened-ai/core/global"
+import { AppFileSystem } from "@harus-ai/core/filesystem"
+import { EffectFlock } from "@harus-ai/core/util/effect-flock"
+import { Global } from "@harus-ai/core/global"
 
 type Msg = {
   key: string

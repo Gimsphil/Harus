@@ -72,7 +72,7 @@ export type DesktopMenu = {
 export const DESKTOP_MENU: DesktopMenu[] = [
   {
     id: "app",
-    label: "Awakened",
+    label: "Harus",
     platforms: ["macos"],
     items: [
       { type: "item", role: "about" },
@@ -200,19 +200,19 @@ export const DESKTOP_MENU: DesktopMenu[] = [
     id: "help",
     label: "Help",
     items: [
-      { type: "item", label: "Awakened Documentation", href: "https://awakened.ai/docs" },
-      { type: "item", label: "Support Forum", href: "https://discord.com/invite/awakened" },
+      { type: "item", label: "Harus Documentation", href: "https://awakened.ai/docs" },
+      { type: "item", label: "Support Forum", href: "https://discord.com/invite/harus" },
       { type: "item", label: "Export Logs...", command: "logs.export" },
       { type: "separator" },
       {
         type: "item",
         label: "Share Feedback",
-        href: "https://github.com/Tlkh201313/AWAKENED-CLI/issues/new?template=feature_request.yml",
+        href: "https://github.com/Tlkh201313/HARUS-CLI/issues/new?template=feature_request.yml",
       },
       {
         type: "item",
         label: "Report a Bug",
-        href: "https://github.com/Tlkh201313/AWAKENED-CLI/issues/new?template=bug_report.yml",
+        href: "https://github.com/Tlkh201313/HARUS-CLI/issues/new?template=bug_report.yml",
       },
     ],
   },

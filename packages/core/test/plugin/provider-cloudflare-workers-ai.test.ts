@@ -1,14 +1,14 @@
 import { describe, expect } from "bun:test"
 import { Effect, Layer } from "effect"
-import { AccountV2 } from "@awakened-ai/core/account"
-import { Catalog } from "@awakened-ai/core/catalog"
-import { Location } from "@awakened-ai/core/location"
-import { EventV2 } from "@awakened-ai/core/event"
-import { ModelV2 } from "@awakened-ai/core/model"
-import { PluginV2 } from "@awakened-ai/core/plugin"
-import { AccountPlugin } from "@awakened-ai/core/plugin/account"
-import { CloudflareWorkersAIPlugin } from "@awakened-ai/core/plugin/provider/cloudflare-workers-ai"
-import { ProviderV2 } from "@awakened-ai/core/provider"
+import { AccountV2 } from "@harus-ai/core/account"
+import { Catalog } from "@harus-ai/core/catalog"
+import { Location } from "@harus-ai/core/location"
+import { EventV2 } from "@harus-ai/core/event"
+import { ModelV2 } from "@harus-ai/core/model"
+import { PluginV2 } from "@harus-ai/core/plugin"
+import { AccountPlugin } from "@harus-ai/core/plugin/account"
+import { CloudflareWorkersAIPlugin } from "@harus-ai/core/plugin/provider/cloudflare-workers-ai"
+import { ProviderV2 } from "@harus-ai/core/provider"
 import { testEffect } from "../lib/effect"
 import { fakeSelectorSdk, it, model, npmLayer, withEnv } from "./provider-helper"
 
@@ -207,7 +207,7 @@ describe("CloudflareWorkersAIPlugin", () => {
         const headers = yield* Effect.promise(() => Promise.resolve(cloudflareHeaders(result.sdk)))
         expect(headers.authorization).toBe("Bearer env-key")
         expect(headers.custom).toBe("header")
-        expect(headers["user-agent"]).toMatch(/^awakened\/.* cloudflare-workers-ai \(.+\) ai-sdk\/openai-compatible\//)
+        expect(headers["user-agent"]).toMatch(/^harus\/.* cloudflare-workers-ai \(.+\) ai-sdk\/openai-compatible\//)
       }),
     ),
   )

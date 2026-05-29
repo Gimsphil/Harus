@@ -1,5 +1,5 @@
-import type { Agent, Project, ProviderListResponse } from "@awakened-ai/sdk/v2/client"
-import { NormalizedProviderListResponse } from "@awakened-ai/ui/context"
+import type { Agent, Project, ProviderListResponse } from "@harus-ai/sdk/v2/client"
+import { NormalizedProviderListResponse } from "@harus-ai/ui/context"
 export { pathKey as directoryKey, type PathKey as DirectoryKey } from "@/utils/path-key"
 
 export const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)

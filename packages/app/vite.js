@@ -6,9 +6,9 @@ import { fileURLToPath } from "url"
 const theme = fileURLToPath(new URL("./public/aw-theme-preload.js", import.meta.url))
 
 const channel = (() => {
-  const raw = process.env.AWAKENED_CHANNEL
+  const raw = process.env.HARUS_CHANNEL
   if (raw === "dev" || raw === "beta" || raw === "prod") return raw
-  if (process.env.AWAKENED_CHANNEL === "latest") return "prod"
+  if (process.env.HARUS_CHANNEL === "latest") return "prod"
   return "dev"
 })()
 
@@ -17,7 +17,7 @@ const channel = (() => {
  */
 export default [
   {
-    name: "awakened-desktop:config",
+    name: "harus-desktop:config",
     config() {
       return {
         resolve: {
@@ -26,7 +26,7 @@ export default [
           },
         },
         define: {
-          "import.meta.env.VITE_AWAKENED_CHANNEL": JSON.stringify(channel),
+          "import.meta.env.VITE_HARUS_CHANNEL": JSON.stringify(channel),
         },
         worker: {
           format: "es",
@@ -35,7 +35,7 @@ export default [
     },
   },
   {
-    name: "awakened-desktop:theme-preload",
+    name: "harus-desktop:theme-preload",
     transformIndexHtml(html) {
       return html.replace(
         '<script id="aw-theme-preload-script" src="/aw-theme-preload.js"></script>',

@@ -12,8 +12,8 @@ export const NvidiaPlugin = PluginV2.define({
           if (item.provider.endpoint.url !== "https://integrate.api.nvidia.com/v1") continue
           evt.provider.update(item.provider.id, (provider) => {
             provider.options.headers["HTTP-Referer"] = "https://awakened.ai/"
-            provider.options.headers["X-Title"] = "awakened"
-            provider.options.headers["X-BILLING-INVOKE-ORIGIN"] ??= "Awakened"
+            provider.options.headers["X-Title"] = "harus"
+            provider.options.headers["X-BILLING-INVOKE-ORIGIN"] ??= "Harus"
           })
         }
       }),

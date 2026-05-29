@@ -2,7 +2,7 @@
 
 import path from "path"
 import { pathToFileURL } from "bun"
-import { createAwakened } from "@awakened-ai/sdk"
+import { createHarus } from "@harus-ai/sdk"
 import { parseArgs } from "util"
 
 async function main() {
@@ -35,7 +35,7 @@ Examples:
     process.exit(1)
   }
 
-  const awakened = await createAwakened({ port: 0 })
+  const harus = await createHarus({ port: 0 })
 
   try {
     const parts: Array<{ type: "text"; text: string } | { type: "file"; url: string; filename: string; mime: string }> =
@@ -58,8 +58,8 @@ Examples:
 
     parts.push({ type: "text", text: message })
 
-    const session = await awakened.client.session.create()
-    const result = await awakened.client.session
+    const session = await harus.client.session.create()
+    const result = await harus.client.session
       .prompt({
         path: { id: session.data!.id },
         body: {
@@ -72,7 +72,7 @@ Examples:
 
     console.log(result.trim())
   } finally {
-    awakened.server.close()
+    harus.server.close()
   }
 }
 

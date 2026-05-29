@@ -1,21 +1,21 @@
-import type { Session } from "@awakened-ai/sdk/v2/client"
+import type { Session } from "@harus-ai/sdk/v2/client"
 import { createMemo, For, Match, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useQuery } from "@tanstack/solid-query"
-import { Button } from "@awakened-ai/ui/button"
-import { Logo } from "@awakened-ai/ui/logo"
-import { Spinner } from "@awakened-ai/ui/spinner"
-import { Avatar as AvatarV2 } from "@awakened-ai/ui/v2/components/avatar-v2.jsx"
-import { ButtonV2 } from "@awakened-ai/ui/v2/components/button-v2.jsx"
-import { Icon as IconV2 } from "@awakened-ai/ui/v2/components/icon.jsx"
-import { IconButtonV2 } from "@awakened-ai/ui/v2/components/icon-button-v2.jsx"
+import { Button } from "@harus-ai/ui/button"
+import { Logo } from "@harus-ai/ui/logo"
+import { Spinner } from "@harus-ai/ui/spinner"
+import { Avatar as AvatarV2 } from "@harus-ai/ui/v2/components/avatar-v2.jsx"
+import { ButtonV2 } from "@harus-ai/ui/v2/components/button-v2.jsx"
+import { Icon as IconV2 } from "@harus-ai/ui/v2/components/icon.jsx"
+import { IconButtonV2 } from "@harus-ai/ui/v2/components/icon-button-v2.jsx"
 import { getAvatarColors, useLayout, type LocalProject } from "@/context/layout"
 import { useNavigate } from "@solidjs/router"
-import { base64Encode } from "@awakened-ai/core/util/encode"
-import { Icon } from "@awakened-ai/ui/icon"
+import { base64Encode } from "@harus-ai/core/util/encode"
+import { Icon } from "@harus-ai/ui/icon"
 import { usePlatform } from "@/context/platform"
 import { DateTime } from "luxon"
-import { useDialog } from "@awakened-ai/ui/context/dialog"
+import { useDialog } from "@harus-ai/ui/context/dialog"
 import { DialogSelectDirectory } from "@/components/dialog-select-directory"
 import { DialogSelectServer } from "@/components/dialog-select-server"
 import { useServer } from "@/context/server"
@@ -24,13 +24,13 @@ import { useLanguage } from "@/context/language"
 import { useNotification } from "@/context/notification"
 import { usePermission } from "@/context/permission"
 import { displayName, getProjectAvatarSource, projectForSession, sortedRootSessions } from "@/pages/layout/helpers"
-import { getFilename } from "@awakened-ai/core/util/path"
+import { getFilename } from "@harus-ai/core/util/path"
 import { sessionTitle } from "@/utils/session-title"
 import { pathKey } from "@/utils/path-key"
 import { messageAgentColor } from "@/utils/agent"
 import { sessionPermissionRequest } from "@/pages/session/composer/session-request-tree"
 
-const USE_HOME_DESIGN = import.meta.env.VITE_AWAKENED_CHANNEL !== "prod"
+const USE_HOME_DESIGN = import.meta.env.VITE_HARUS_CHANNEL !== "prod"
 const HOME_SESSION_LIMIT = 15
 const HOME_ROW =
   "flex min-w-0 w-full shrink-0 cursor-default items-center rounded-[6px] border-0 bg-transparent text-left [font-weight:530] text-v2-text-text-muted transition-colors duration-[120ms] ease-in-out hover:bg-v2-overlay-simple-overlay-hover focus-visible:bg-v2-overlay-simple-overlay-hover focus-visible:outline-none"
@@ -166,6 +166,15 @@ function HomeDesign() {
     )
   }
 
+  function openGeneralChat() {
+    const homeDir = sync.data.path.home || ""
+    if (!homeDir) return
+    const generalChatDir = `${homeDir}/.harus/general-chat`.replaceAll("\\", "/")
+    layout.projects.open(generalChatDir)
+    server.projects.touch(generalChatDir)
+    navigate(`/${base64Encode(generalChatDir)}/session`)
+  }
+
   function openSettings() {
     void import("@/components/dialog-settings").then((x) => {
       dialog.show(() => <x.DialogSettings />)
@@ -179,6 +188,7 @@ function HomeDesign() {
         selected={selectedProject()?.worktree}
         selectProject={selectProject}
         chooseProject={() => void chooseProject()}
+        openGeneralChat={openGeneralChat}
         openSettings={openSettings}
         openHelp={() => platform.openLink("https://awakened.ai/desktop-feedback")}
         language={language}
@@ -233,12 +243,24 @@ function HomeProjectColumn(props: {
   selected?: string
   selectProject: (directory: string) => void
   chooseProject: () => void
+  openGeneralChat: () => void
   openSettings: () => void
   openHelp: () => void
   language: ReturnType<typeof useLanguage>
 }) {
   return (
     <aside class="flex min-w-0 flex-col lg:pt-[52px]" aria-label={props.language.t("home.projects")}>
+      <div class="mb-4 flex flex-col px-3">
+        <button
+          type="button"
+          class="flex w-full items-center justify-center gap-2 rounded-lg bg-v2-background-bg-deep border border-border-base py-3 px-4 text-14-medium text-text-strong hover:bg-v2-overlay-simple-overlay-hover hover:border-text-weak transition duration-150 ease-in-out shadow-sm"
+          onClick={props.openGeneralChat}
+        >
+          <Icon name="speech-bubble" class="size-4 text-text-strong shrink-0" />
+          <span>{props.language.t("home.generalChat")}</span>
+        </button>
+      </div>
+
       <div class="flex h-7 min-w-0 items-center justify-between pl-3">
         <div class={HOME_SECTION_LABEL}>{props.language.t("home.projects")}</div>
         <IconButtonV2

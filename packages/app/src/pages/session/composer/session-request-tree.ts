@@ -1,4 +1,4 @@
-import type { PermissionRequest, QuestionRequest, Session } from "@awakened-ai/sdk/v2/client"
+import type { PermissionRequest, QuestionRequest, Session } from "@harus-ai/sdk/v2/client"
 
 function sessionTreeRequest<T>(
   session: Session[],

@@ -1,13 +1,13 @@
 import "@/index.css"
 import * as Sentry from "@sentry/solid"
-import { I18nProvider } from "@awakened-ai/ui/context"
-import { DialogProvider } from "@awakened-ai/ui/context/dialog"
-import { FileComponentProvider } from "@awakened-ai/ui/context/file"
-import { MarkedProvider } from "@awakened-ai/ui/context/marked"
-import { File } from "@awakened-ai/ui/file"
-import { Font } from "@awakened-ai/ui/font"
-import { Splash } from "@awakened-ai/ui/logo"
-import { ThemeProvider } from "@awakened-ai/ui/theme/context"
+import { I18nProvider } from "@harus-ai/ui/context"
+import { DialogProvider } from "@harus-ai/ui/context/dialog"
+import { FileComponentProvider } from "@harus-ai/ui/context/file"
+import { MarkedProvider } from "@harus-ai/ui/context/marked"
+import { File } from "@harus-ai/ui/file"
+import { Font } from "@harus-ai/ui/font"
+import { Splash } from "@harus-ai/ui/logo"
+import { ThemeProvider } from "@harus-ai/ui/theme/context"
 import { MetaProvider } from "@solidjs/meta"
 import { type BaseRouterProps, Navigate, Route, Router } from "@solidjs/router"
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query"
@@ -66,7 +66,7 @@ function UiI18nBridge(props: ParentProps) {
 
 declare global {
   interface Window {
-    __AWAKENED__?: {
+    __HARUS__?: {
       updaterEnabled?: boolean
       deepLinks?: string[]
       wsl?: boolean

@@ -1,10 +1,10 @@
-import { Button } from "@awakened-ai/ui/button"
-import { useDialog } from "@awakened-ai/ui/context/dialog"
-import { Dialog } from "@awakened-ai/ui/dialog"
-import { List, type ListRef } from "@awakened-ai/ui/list"
-import { ProviderIcon } from "@awakened-ai/ui/provider-icon"
-import { Tag } from "@awakened-ai/ui/tag"
-import { Tooltip } from "@awakened-ai/ui/tooltip"
+import { Button } from "@harus-ai/ui/button"
+import { useDialog } from "@harus-ai/ui/context/dialog"
+import { Dialog } from "@harus-ai/ui/dialog"
+import { List, type ListRef } from "@harus-ai/ui/list"
+import { ProviderIcon } from "@harus-ai/ui/provider-icon"
+import { Tag } from "@harus-ai/ui/tag"
+import { Tooltip } from "@harus-ai/ui/tooltip"
 import { type Component, Show } from "solid-js"
 import { useLocal } from "@/context/local"
 import { popularProviders, useProviders } from "@/hooks/use-providers"
@@ -59,7 +59,7 @@ export const DialogSelectModelUnpaid: Component<{ model?: ModelState }> = (props
                 <ModelTooltip
                   model={item}
                   latest={item.latest}
-                  free={item.provider.id === "awakened" && (!item.cost || item.cost.input === 0)}
+                  free={item.provider.id === "harus" && (!item.cost || item.cost.input === 0)}
                 />
               }
             >
@@ -108,16 +108,16 @@ export const DialogSelectModelUnpaid: Component<{ model?: ModelState }> = (props
                   <div class="w-full flex items-center gap-x-3">
                     <ProviderIcon data-slot="list-item-extra-icon" id={i.id} />
                     <span>{i.name}</span>
-                    <Show when={i.id === "awakened"}>
-                      <div class="text-14-regular text-text-weak">{language.t("dialog.provider.awakened.tagline")}</div>
+                    <Show when={i.id === "harus"}>
+                      <div class="text-14-regular text-text-weak">{language.t("dialog.provider.harus.tagline")}</div>
                     </Show>
-                    <Show when={i.id === "awakened"}>
+                    <Show when={i.id === "harus"}>
                       <Tag>{language.t("dialog.provider.tag.recommended")}</Tag>
                     </Show>
-                    <Show when={i.id === "awakened-go"}>
+                    <Show when={i.id === "harus-go"}>
                       <>
                         <div class="text-14-regular text-text-weak">
-                          {language.t("dialog.provider.awakenedGo.tagline")}
+                          {language.t("dialog.provider.harusGo.tagline")}
                         </div>
                         <Tag>{language.t("dialog.provider.tag.recommended")}</Tag>
                       </>

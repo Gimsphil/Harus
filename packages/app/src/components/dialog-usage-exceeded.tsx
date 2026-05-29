@@ -1,7 +1,7 @@
 import { usePlatform } from "@/context/platform"
-import { Button } from "@awakened-ai/ui/button"
-import { useDialog } from "@awakened-ai/ui/context/dialog"
-import { Dialog } from "@awakened-ai/ui/dialog"
+import { Button } from "@harus-ai/ui/button"
+import { useDialog } from "@harus-ai/ui/context/dialog"
+import { Dialog } from "@harus-ai/ui/dialog"
 import { JSX } from "solid-js"
 
 export type DialogGoUpsellProps = {

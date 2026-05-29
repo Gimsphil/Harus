@@ -60,7 +60,7 @@ export {
   nordTheme,
   oneDarkTheme,
   oneDarkProTheme,
-  awakenedTheme,
+  harusTheme,
   orngTheme,
   osakaJadeTheme,
   palenightTheme,

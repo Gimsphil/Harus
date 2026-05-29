@@ -9,10 +9,10 @@ import type { DesktopTheme } from "./types"
 export type ColorScheme = "light" | "dark" | "system"
 
 const STORAGE_KEYS = {
-  THEME_ID: "awakened-theme-id",
-  COLOR_SCHEME: "awakened-color-scheme",
-  THEME_CSS_LIGHT: "awakened-theme-css-light",
-  THEME_CSS_DARK: "awakened-theme-css-dark",
+  THEME_ID: "harus-theme-id",
+  COLOR_SCHEME: "harus-color-scheme",
+  THEME_CSS_LIGHT: "harus-theme-css-light",
+  THEME_CSS_DARK: "harus-theme-css-dark",
 } as const
 
 const THEME_STYLE_ID = "aw-theme"
@@ -66,7 +66,7 @@ const names: Record<string, string> = {
   nord: "Nord",
   "one-dark": "One Dark",
   onedarkpro: "One Dark Pro",
-  awakened: "Awakened",
+  harus: "Harus",
   orng: "Orng",
   "osaka-jade": "Osaka Jade",
   palenight: "Palenight",

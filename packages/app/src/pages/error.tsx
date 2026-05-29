@@ -1,12 +1,12 @@
-import { TextField } from "@awakened-ai/ui/text-field"
+import { TextField } from "@harus-ai/ui/text-field"
 import * as Sentry from "@sentry/solid"
-import { Logo } from "@awakened-ai/ui/logo"
-import { Button } from "@awakened-ai/ui/button"
+import { Logo } from "@harus-ai/ui/logo"
+import { Button } from "@harus-ai/ui/button"
 import { Component, createSignal, onMount, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { usePlatform } from "@/context/platform"
 import { useLanguage } from "@/context/language"
-import { Icon } from "@awakened-ai/ui/icon"
+import { Icon } from "@harus-ai/ui/icon"
 
 export type InitError = {
   name: string

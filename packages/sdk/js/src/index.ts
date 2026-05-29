@@ -1,16 +1,16 @@
 export * from "./client.js"
 export * from "./server.js"
 
-import { createAwakenedClient } from "./client.js"
-import { createAwakenedServer } from "./server.js"
+import { createHarusClient } from "./client.js"
+import { createHarusServer } from "./server.js"
 import type { ServerOptions } from "./server.js"
 
-export async function createAwakened(options?: ServerOptions) {
-  const server = await createAwakenedServer({
+export async function createHarus(options?: ServerOptions) {
+  const server = await createHarusServer({
     ...options,
   })
 
-  const client = createAwakenedClient({
+  const client = createHarusClient({
     baseUrl: server.url,
   })
 

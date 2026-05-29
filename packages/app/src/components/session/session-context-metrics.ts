@@ -1,4 +1,4 @@
-import type { AssistantMessage, Message } from "@awakened-ai/sdk/v2/client"
+import type { AssistantMessage, Message } from "@harus-ai/sdk/v2/client"
 
 type Provider = {
   id: string

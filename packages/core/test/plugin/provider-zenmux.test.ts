@@ -1,10 +1,10 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { Catalog } from "@awakened-ai/core/catalog"
-import { PluginV2 } from "@awakened-ai/core/plugin"
-import { ProviderPlugins } from "@awakened-ai/core/plugin/provider"
-import { ZenmuxPlugin } from "@awakened-ai/core/plugin/provider/zenmux"
-import { ProviderV2 } from "@awakened-ai/core/provider"
+import { Catalog } from "@harus-ai/core/catalog"
+import { PluginV2 } from "@harus-ai/core/plugin"
+import { ProviderPlugins } from "@harus-ai/core/plugin/provider"
+import { ZenmuxPlugin } from "@harus-ai/core/plugin/provider/zenmux"
+import { ProviderV2 } from "@harus-ai/core/provider"
 import { expectPluginRegistered, it, provider } from "./provider-helper"
 
 describe("ZenmuxPlugin", () => {
@@ -32,7 +32,7 @@ describe("ZenmuxPlugin", () => {
         })
       })
       const result = yield* catalog.provider.get(ProviderV2.ID.make("zenmux"))
-      expect(result.options.headers).toEqual({ "HTTP-Referer": "https://awakened.ai/", "X-Title": "awakened" })
+      expect(result.options.headers).toEqual({ "HTTP-Referer": "https://awakened.ai/", "X-Title": "harus" })
       expect(Object.keys(result.options.headers).sort()).toEqual(["HTTP-Referer", "X-Title"])
     }),
   )
@@ -57,7 +57,7 @@ describe("ZenmuxPlugin", () => {
       expect((yield* catalog.provider.get(ProviderV2.ID.make("zenmux"))).options.headers).toEqual({
         Existing: "value",
         "HTTP-Referer": "https://awakened.ai/",
-        "X-Title": "awakened",
+        "X-Title": "harus",
       })
     }),
   )

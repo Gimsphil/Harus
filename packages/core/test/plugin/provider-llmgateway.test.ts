@@ -1,10 +1,10 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { Catalog } from "@awakened-ai/core/catalog"
-import { PluginV2 } from "@awakened-ai/core/plugin"
-import { ProviderPlugins } from "@awakened-ai/core/plugin/provider"
-import { LLMGatewayPlugin } from "@awakened-ai/core/plugin/provider/llmgateway"
-import { ProviderV2 } from "@awakened-ai/core/provider"
+import { Catalog } from "@harus-ai/core/catalog"
+import { PluginV2 } from "@harus-ai/core/plugin"
+import { ProviderPlugins } from "@harus-ai/core/plugin/provider"
+import { LLMGatewayPlugin } from "@harus-ai/core/plugin/provider/llmgateway"
+import { ProviderV2 } from "@harus-ai/core/provider"
 import { expectPluginRegistered, it, provider } from "./provider-helper"
 
 describe("LLMGatewayPlugin", () => {
@@ -44,8 +44,8 @@ describe("LLMGatewayPlugin", () => {
       expect((yield* catalog.provider.get(ProviderV2.ID.make("llmgateway"))).options.headers).toEqual({
         Existing: "value",
         "HTTP-Referer": "https://awakened.ai/",
-        "X-Title": "awakened",
-        "X-Source": "awakened",
+        "X-Title": "harus",
+        "X-Source": "harus",
       })
       expect((yield* catalog.provider.get(ProviderV2.ID.openrouter)).options.headers).toEqual({})
     }),

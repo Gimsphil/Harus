@@ -8,9 +8,14 @@ import {
   type DragEvent,
 } from "@thisbeyond/solid-dnd"
 import { ConstrainDragXAxis } from "@/utils/solid-dnd"
-import { IconButton } from "@awakened-ai/ui/icon-button"
-import { Tooltip, TooltipKeybind } from "@awakened-ai/ui/tooltip"
-import { type LocalProject } from "@/context/layout"
+import { IconButton } from "@harus-ai/ui/icon-button"
+import { Tooltip, TooltipKeybind } from "@harus-ai/ui/tooltip"
+import { type LocalProject, useLayout } from "@/context/layout"
+import { useGlobalSync } from "@/context/global-sync"
+import { useNavigate } from "@solidjs/router"
+import { base64Encode } from "@harus-ai/core/util/encode"
+import { useServer } from "@/context/server"
+import { useLanguage } from "@/context/language"
 
 export const SidebarContent = (props: {
   mobile?: boolean
@@ -32,6 +37,21 @@ export const SidebarContent = (props: {
   onOpenHelp: () => void
   renderPanel: () => JSX.Element
 }): JSX.Element => {
+  const sync = useGlobalSync()
+  const layout = useLayout()
+  const navigate = useNavigate()
+  const server = useServer()
+  const language = useLanguage()
+
+  function openGeneralChat() {
+    const homeDir = sync.data.path.home || ""
+    if (!homeDir) return
+    const generalChatDir = `${homeDir}/.harus/general-chat`.replaceAll("\\", "/")
+    layout.projects.open(generalChatDir)
+    server.projects.touch(generalChatDir)
+    navigate(`/${base64Encode(generalChatDir)}/session`)
+  }
+
   const expanded = createMemo(() => !!props.mobile || props.opened())
   const placement = () => (props.mobile ? "bottom" : "right")
   let panel: HTMLDivElement | undefined
@@ -83,6 +103,22 @@ export const SidebarContent = (props: {
                   size="large"
                   onClick={props.onOpenProject}
                   aria-label={typeof props.openProjectLabel === "string" ? props.openProjectLabel : undefined}
+                />
+              </Tooltip>
+              <Tooltip
+                placement={placement()}
+                value={
+                  <div class="flex items-center gap-2">
+                    <span>{language.t("sidebar.generalChat")}</span>
+                  </div>
+                }
+              >
+                <IconButton
+                  icon="speech-bubble"
+                  variant="ghost"
+                  size="large"
+                  onClick={openGeneralChat}
+                  aria-label="AI Chat"
                 />
               </Tooltip>
             </div>

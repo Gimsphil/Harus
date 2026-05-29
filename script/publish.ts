@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 
-import { Script } from "@awakened-ai/script"
+import { Script } from "@harus-ai/script"
 import { $ } from "bun"
 import { fileURLToPath } from "url"
 
@@ -43,7 +43,7 @@ if (Script.release && !Script.preview) {
 await prepareReleaseFiles()
 
 console.log("\n=== cli ===\n")
-await $`bun ./packages/awakened/script/publish.ts`
+await $`bun ./packages/harus/script/publish.ts`
 
 console.log("\n=== sdk ===\n")
 await $`bun ./packages/sdk/js/script/publish.ts`
